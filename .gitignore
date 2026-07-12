@@ -1,0 +1,69 @@
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.so
+
+# ── Virtual environments ───────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ── Environment variables ──────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Node / Frontend ────────────────────────────────────────────────────────────
+node_modules/
+dist/
+build/
+frontend/dist/
+frontend/build/
+.next/
+
+# ── Database backup files (keep only the main DB) ─────────────────────────────
+database/*.db-journal
+database/college_audit_backup_*.db
+database/college_backup_*.db
+database/college_r2_backup_*.db
+database/.vs/
+database/college_metadata.csv
+database/college_metadata_filled.csv
+
+# ── Temporary audit / scratch scripts ─────────────────────────────────────────
+.temp_*.py
+audit_db.py
+audit_report.txt
+folder_structure.txt
+tree.txt
+
+# ── Generated / large source files not needed in repo ─────────────────────────
+college_master_list_enriched.csv
+output/
+scriptsbackup/
+pdf/
+imports/
+
+# ── IDE / OS ───────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+.vs/
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+*.log
+*.log.*
+
+# ── Pytest / coverage ─────────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ── LibreOffice lock files ─────────────────────────────────────────────────────
+.~lock*

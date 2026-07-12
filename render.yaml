@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: collegepredictor-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: CORS_ORIGINS
+        value: https://collegepredictor.pages.dev,https://collegepredictorai.pages.dev
+      - key: DATABASE_PATH
+        value: database/college.db
+    healthCheckPath: /

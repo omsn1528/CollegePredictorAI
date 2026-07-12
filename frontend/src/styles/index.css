@@ -1,0 +1,74 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root  { color-scheme: light; }
+html.dark { color-scheme: dark; }
+
+/* Smooth scroll — scoped to html only, not every element */
+html { scroll-behavior: smooth; }
+
+body {
+  @apply font-body antialiased text-slate-800 dark:text-slate-100;
+  @apply bg-white dark:bg-slate-900;
+  min-height: 100vh;
+}
+
+:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/*
+ * Native <select> dark mode fix.
+ * `color-scheme: dark` tells Chrome/Edge to render the OS-native
+ * dropdown popup using dark theme — white text on dark background.
+ * Without this, the popup always shows the OS light theme regardless of CSS.
+ */
+html.dark select {
+  color-scheme: dark;
+}
+
+@layer components {
+  /* Glass — lighter blur, less GPU cost */
+  .glass {
+    @apply bg-white/80 dark:bg-slate-800/80;
+    @apply backdrop-blur-sm;
+    @apply border border-slate-200/60 dark:border-slate-700/60;
+  }
+
+  /* Hover shadow — opacity on ::after, not box-shadow transition */
+  .glass-hover {
+    position: relative;
+    transition: transform 0.15s ease;
+  }
+  .glass-hover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 8px 30px 0 rgba(0, 0, 0, 0.12);
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    pointer-events: none;
+  }
+  .glass-hover:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Respect OS reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+    will-change: auto !important;
+  }
+}
