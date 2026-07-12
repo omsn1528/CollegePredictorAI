@@ -1,0 +1,10 @@
+# Cloudflare Workers — Static Assets (replaces Cloudflare Pages)
+# This file tells Cloudflare how to serve the React SPA
+
+name = "collegepredictor"
+compatibility_date = "2025-07-12"
+pages_build_output_dir = "frontend/dist"
+
+# Production environment variables (set at build time by Cloudflare CI)
+[vars]
+NODE_ENV = "production"
