@@ -10,4 +10,6 @@ services:
         value: https://collegepredictor.pages.dev,https://collegepredictorai.pages.dev
       - key: DATABASE_PATH
         value: database/college.db
+      - key: PYTHON_VERSION
+        value: 3.11.9
     healthCheckPath: /
