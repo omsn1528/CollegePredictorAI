@@ -10,7 +10,7 @@ import pdfplumber
 with pdfplumber.open("pdf/cutoff2025Round2.pdf") as pdf:
     for p_num in [984, 985, 986]:
         page = pdf.pages[p_num]
-        text = page.extract_text()
+        text = page.extract_text(layout=True)
         records = parse_page(text)
         
         print(f"\n--- RECORDS FOR PAGE {p_num + 1} ---")
