@@ -6,6 +6,7 @@ export default defineConfig(({ mode }) => ({
 
   build: {
     outDir: "dist",
+    emptyOutDir: true,  // Always wipe dist/ clean before building (prevents stale cache files)
     sourcemap: false,
     // Chunk size warnings threshold — suppress for react + framer-motion bundle
     chunkSizeWarningLimit: 600,
