@@ -219,9 +219,11 @@ def main():
         }
 
     for r in r1_records:
-        register_college(r["college_code"], r["college_name"], r["status"])
+        code = int(r["college_code"]) if r["college_code"] else None
+        register_college(code, r["college_name"], r["status"])
     for r in r2_records:
-        register_college(r["college_code"], r["college_name"], r["status"])
+        code = int(r["college_code"]) if r["college_code"] else None
+        register_college(code, r["college_name"], r["status"])
 
     print(f"Total unique colleges discovered: {len(unique_colleges)}")
 
@@ -286,7 +288,8 @@ def main():
                 (stage, category, rank, percentile, college_code, college_name, status, branch_code, branch_name, seat_type)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """, (
-            'I', r['category'], r['rank'], r['percentile'], r['college_code'],
+            'I', r['category'], r['rank'], r['percentile'],
+            int(r['college_code']) if r['college_code'] else None,
             r['college_name'], r['status'], r['branch_code'], r['branch_name'], r['seat_type']
         ))
         
@@ -297,7 +300,8 @@ def main():
                 (stage, category, rank, percentile, college_code, college_name, status, branch_code, branch_name, seat_type)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """, (
-            'II', r['category'], r['rank'], r['percentile'], r['college_code'],
+            'II', r['category'], r['rank'], r['percentile'],
+            int(r['college_code']) if r['college_code'] else None,
             r['college_name'], r['status'], r['branch_code'], r['branch_name'], r['seat_type']
         ))
 

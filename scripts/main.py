@@ -183,18 +183,15 @@ def get_filters():
     cursor.execute("SELECT DISTINCT seat_type FROM cutoffs ORDER BY seat_type")
     seat_types = [r["seat_type"] for r in cursor.fetchall()]
 
-    cursor.execute("SELECT DISTINCT college_name, status FROM cutoffs")
-    college_rows = cursor.fetchall()
+    # Regions and districts from the colleges metadata table
+    cursor.execute("SELECT DISTINCT region FROM colleges WHERE region IS NOT NULL AND region != '' ORDER BY region")
+    regions = [{"value": r["region"], "label": r["region"]} for r in cursor.fetchall()]
 
-    districts = set()
-    college_types = set()
+    cursor.execute("SELECT DISTINCT district FROM colleges WHERE district IS NOT NULL AND district != '' ORDER BY district")
+    districts = [r["district"] for r in cursor.fetchall()]
 
-    for row in college_rows:
-        name = row["college_name"] or ""
-        if "," in name:
-            districts.add(name.split(",")[-1].strip())
-
-        college_types.add(derive_college_type(row["status"]))
+    cursor.execute("SELECT DISTINCT college_type FROM colleges WHERE college_type IS NOT NULL AND college_type != '' ORDER BY college_type")
+    college_types = [r["college_type"] for r in cursor.fetchall()]
 
     conn.close()
 
@@ -205,8 +202,9 @@ def get_filters():
         ],
         "genders": ["Male", "Female"],
         "branches": branches,
-        "districts": sorted(d for d in districts if d),
-        "college_types": sorted(college_types),
+        "regions": regions,
+        "districts": districts,
+        "college_types": college_types,
         "seat_types": seat_types,
         "chances": ["Safe", "Moderate", "Reach"],
         "max_results_options": [10, 25, 50, 100],
@@ -222,6 +220,7 @@ class PredictRequest(BaseModel):
     category: Optional[str] = None       # "Open", "OBC", ... or None/"Any"
     gender: Optional[str] = None         # "Male" / "Female"
     branch: Optional[str] = None         # partial match, e.g. "Computer"
+    region: Optional[str] = None         # "Mumbai Region", "Pune Region", etc.
     district: Optional[str] = None
     college_type: Optional[str] = None   # "Government" / "Private" / ...
     seat_type: Optional[str] = None
@@ -235,14 +234,18 @@ def predict(req: PredictRequest):
     conn = get_conn()
     cursor = conn.cursor()
 
+    # JOIN with colleges table to get region and district metadata
     query = """
         SELECT
-            college_code, college_name, status,
-            branch_code, branch_name,
-            seat_type, stage, category,
-            rank, percentile
-        FROM cutoffs
-        WHERE percentile <= ?
+            c.college_code, c.college_name, c.status,
+            c.branch_code, c.branch_name,
+            c.seat_type, c.stage, c.category,
+            c.rank, c.percentile,
+            COALESCE(col.region, '') AS region,
+            COALESCE(col.district, '') AS district
+        FROM cutoffs c
+        LEFT JOIN colleges col ON c.college_code = col.college_code
+        WHERE c.percentile <= ?
     """
     params: List = [req.percentile]
 
@@ -250,25 +253,31 @@ def predict(req: PredictRequest):
     codes = resolve_categories(req.category, req.gender)
     if codes:
         placeholders = ",".join("?" for _ in codes)
-        query += f" AND category IN ({placeholders})"
+        query += f" AND c.category IN ({placeholders})"
         params.extend(codes)
 
     # Branch (partial match)
     if req.branch and req.branch.strip().lower() != "any":
-        query += " AND branch_name LIKE ?"
+        query += " AND c.branch_name LIKE ?"
         params.append(f"%{req.branch.strip()}%")
 
-    # District (college name ends with ", <district>")
+    # Region filter (exact match on colleges.region)
+    if req.region and req.region.strip().lower() != "any":
+        query += " AND col.region = ?"
+        params.append(req.region.strip())
+
+    # District (partial match on colleges.district or college_name)
     if req.district and req.district.strip().lower() != "any":
-        query += " AND college_name LIKE ?"
+        query += " AND (col.district LIKE ? OR c.college_name LIKE ?)"
+        params.append(f"%{req.district.strip()}%")
         params.append(f"%, {req.district.strip()}")
 
     # Seat type
     if req.seat_type and req.seat_type.strip().lower() != "any":
-        query += " AND seat_type LIKE ?"
+        query += " AND c.seat_type LIKE ?"
         params.append(f"%{req.seat_type.strip()}%")
 
-    query += " ORDER BY percentile DESC"
+    query += " ORDER BY c.percentile DESC"
 
     cursor.execute(query, params)
     rows = cursor.fetchall()
@@ -307,7 +316,9 @@ def predict(req: PredictRequest):
             "chance": chance,
             "college_type": college_type,
             "autonomous": derive_autonomous(status),
-            "minority": derive_minority(status),  # null if not a minority institution
+            "minority": derive_minority(status),
+            "region": row["region"] or "",
+            "district": row["district"] or "",
         })
 
         if len(results) >= req.limit:
