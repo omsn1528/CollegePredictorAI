@@ -58,8 +58,8 @@ def parse_page(text):
         # Table
         # -------------------------
         if line.startswith("Stage"):
-
-            header = line
+            # Use original unstripped line for spatial alignment
+            header = lines[i].rstrip()
 
             j = i + 1
 
@@ -73,12 +73,12 @@ def parse_page(text):
             if j >= len(lines):
                 break
 
-            rank = lines[j]
+            rank = lines[j].rstrip()
 
             if j + 1 >= len(lines):
                 break
 
-            percentile = lines[j + 1]
+            percentile = lines[j + 1].rstrip()
 
             if current_branch is not None:
 

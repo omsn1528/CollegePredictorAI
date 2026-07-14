@@ -93,128 +93,7 @@ def derive_home_university(status: str) -> str | None:
     return None
 
 
-# ── Page Parser ────────────────────────────────────────────────────────────────
-
-def parse_pdf_page(page, page_num, pdf_name):
-    """Parses a single PDF page using layout coordinates."""
-    words = page.extract_words()
-    lines = {}
-    for w in words:
-        y = round(w['top'], 1)
-        found = False
-        for ly in lines:
-            if abs(ly - y) < 3.0:
-                lines[ly].append(w)
-                found = True
-                break
-        if not found:
-            lines[y] = [w]
-
-    sorted_lines = []
-    for y in sorted(lines.keys()):
-        line_words = sorted(lines[y], key=lambda w: w['x0'])
-        line_text = ' '.join([w['text'] for w in line_words])
-        sorted_lines.append((y, line_text))
-
-    tables = page.find_tables()
-    records = []
-
-    def find_meta(table_top, prev_bottom):
-        college = None
-        branch = None
-        status = None
-        seat_type = None
-
-        for y, text in sorted_lines:
-            if prev_bottom < y < table_top:
-                college_match = re.match(r'^(\d{5})\s*-\s*(.+)', text.strip())
-                if college_match:
-                    college = {'code': int(college_match.group(1)), 'name': college_match.group(2).strip()}
-
-                branch_match = re.match(r'^(\d{10})\s*-\s*(.+)', text.strip())
-                if branch_match:
-                    branch = {'code': branch_match.group(1), 'name': branch_match.group(2).strip()}
-
-                if text.strip().startswith('Status:'):
-                    status = text.strip().replace('Status:', '').strip()
-
-                if ('State Level' in text or 'Home University' in text or 'Other Than Home University' in text) and 'Legends' not in text:
-                    seat_type = text.strip()
-
-        return college, branch, status, seat_type
-
-    prev_bottom = 0
-    active_college = None
-    active_branch = None
-    active_status = None
-    active_seat_type = None
-
-    for tbl in sorted(tables, key=lambda t: t.bbox[1]):
-        table_top = tbl.bbox[1]
-        table_bottom = tbl.bbox[3]
-
-        c_col, c_br, c_stat, c_seat = find_meta(table_top, prev_bottom)
-        if c_col: active_college = c_col
-        if c_br: active_branch = c_br
-        if c_stat: active_status = c_stat
-        if c_seat: active_seat_type = c_seat
-
-        prev_bottom = table_bottom
-
-        data = tbl.extract()
-        if not data or len(data) < 2:
-            continue
-
-        headers = data[0]
-        headers = [h.strip() if h else '' for h in headers]
-
-        for row in data[1:]:
-            stage_cell = row[0]
-            if not stage_cell:
-                continue
-            stage_str = stage_cell.strip().replace('\n', ' ')
-
-            # We only extract allotment Stage I rows to avoid duplicates or Stage II conversions
-            if not stage_str.startswith('I'):
-                continue
-            if stage_str.startswith('II'):
-                continue
-
-            for col_idx in range(1, len(row)):
-                category = headers[col_idx]
-                val = row[col_idx]
-                if not val or not category:
-                    continue
-                val = val.strip()
-                if not val:
-                    continue
-
-                parts = val.split('\n')
-                if len(parts) == 2:
-                    rank_str = parts[0].strip()
-                    pct_str = parts[1].replace('(', '').replace(')', '').strip()
-                    try:
-                        rank = int(rank_str)
-                        pct = float(pct_str)
-                        records.append({
-                            'college_code': active_college['code'] if active_college else None,
-                            'college_name': active_college['name'] if active_college else None,
-                            'branch_code': active_branch['code'] if active_branch else None,
-                            'branch_name': active_branch['name'] if active_branch else None,
-                            'status': active_status,
-                            'seat_type': active_seat_type,
-                            'stage': 'I', # normalized to Stage I inner table index
-                            'category': category.strip(),
-                            'rank': rank,
-                            'percentile': pct
-                        })
-                    except ValueError:
-                        pass
-
-    return records
-
-
-# ── Extractor Loop ────────────────────────────────────────────────────────────
+from page_parser import parse_page
 
 def extract_pdf(pdf_path, round_name):
     print(f"Extracting {round_name} PDF: {pdf_path.name}")
@@ -225,7 +104,11 @@ def extract_pdf(pdf_path, round_name):
         total = len(pdf.pages)
         for page_num in range(total):
             page = pdf.pages[page_num]
-            recs = parse_pdf_page(page, page_num, pdf_path.name)
+            text = page.extract_text(layout=True)
+            recs = parse_page(text)
+            
+            # The database inserts expect stage, category, rank, percentile, college_code, etc.
+            # parse_page provides all these fields exactly.
             all_records.extend(recs)
             
             if (page_num + 1) % 100 == 0 or page_num + 1 == total:
