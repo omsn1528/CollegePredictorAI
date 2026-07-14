@@ -9,16 +9,6 @@
 
 ---
 
-## 📸 Screenshots
-
-> _Enter your percentile or rank → instantly see Safe / Moderate / Reach colleges_
-
-| Search Form | Results |
-|---|---|
-| ![Search](.github/screenshots/search.png) | ![Results](.github/screenshots/results.png) |
-
----
-
 ## ✨ Features
 
 - 🎯 **Percentile & Rank** prediction modes
