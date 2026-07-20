@@ -12,6 +12,7 @@ import {
   Building,
   Users,
   ServerCrash,
+  Shield,
 } from "lucide-react";
 import Dropdown from "../common/Dropdown.jsx";
 import Button from "../common/Button.jsx";
@@ -84,11 +85,12 @@ export default function SearchForm({ onSubmit }) {
   const [inputError,  setInputError]  = useState(null);
 
   // Filter data from API
-  const [categories,    setCategories]    = useState([]);
-  const [stages,        setStages]        = useState([]);
-  const [branchGroups,  setBranchGroups]  = useState([]);
-  const [regions,       setRegions]       = useState([]);
-  const [collegeTypes,  setCollegeTypes]  = useState([]);
+  const [categories,         setCategories]         = useState([]);
+  const [specialQuotaOptions, setSpecialQuotaOptions] = useState([]);
+  const [stages,             setStages]             = useState([]);
+  const [branchGroups,       setBranchGroups]       = useState([]);
+  const [regions,            setRegions]            = useState([]);
+  const [collegeTypes,       setCollegeTypes]       = useState([]);
 
   // Init state machine
   const [initStatus,  setInitStatus]  = useState("idle"); // idle | loading | ready | error
@@ -96,12 +98,13 @@ export default function SearchForm({ onSubmit }) {
   const [initError,   setInitError]   = useState(null);
 
   // Selected filter values
-  const [category,       setCategory]       = useState("OPEN");
-  const [gender,         setGender]         = useState("Any");
-  const [stage,          setStage]          = useState("I");
+  const [category,         setCategory]         = useState("OPEN");
+  const [specialQuota,     setSpecialQuota]     = useState("None");
+  const [gender,           setGender]           = useState("Any");
+  const [stage,            setStage]            = useState("I");
   const [selectedBranches, setSelectedBranches] = useState([]);
-  const [region,         setRegion]         = useState("Any");
-  const [collegeType,    setCollegeType]    = useState("Any");
+  const [region,           setRegion]           = useState("Any");
+  const [collegeType,      setCollegeType]      = useState("Any");
 
   // Prevent double-init in React StrictMode
   const initStarted = useRef(false);
@@ -120,6 +123,15 @@ export default function SearchForm({ onSubmit }) {
           setCategory(data.categories[0].value);
         }
 
+        // Special quota options
+        setSpecialQuotaOptions(
+          data.special_quota_options || [
+            { value: "None",   label: "None" },
+            { value: "DEF",    label: "Defence (DEF)" },
+            { value: "PWD",    label: "Persons with Disability (PWD)" },
+            { value: "ORPHAN", label: "Orphan" },
+          ]
+        );
         // Stages — default Round I
         const stgs = data.stages || [];
         setStages(stgs.map((s) => ({ value: s, label: `CAP Round ${s}` })));
@@ -173,6 +185,7 @@ export default function SearchForm({ onSubmit }) {
       method:        inputMethod,
       value:         Number(value),
       category,
+      special_quota: specialQuota !== "None" ? specialQuota : undefined,
       gender,
       stage,
       branches:      selectedBranches.length > 0 ? selectedBranches : undefined,
@@ -383,6 +396,16 @@ export default function SearchForm({ onSubmit }) {
           options={collegeTypes}
         />
 
+        {/* Special Quotas */}
+        <Dropdown
+          label="Special Quota"
+          id="specialQuota"
+          icon={Shield}
+          value={specialQuota}
+          onChange={(e) => setSpecialQuota(e.target.value)}
+          options={specialQuotaOptions}
+        />
+
       </div>
 
       {/* Branch multi-select — full width */}
@@ -397,6 +420,7 @@ export default function SearchForm({ onSubmit }) {
       {/* Hint */}
       <p className="text-center text-[12px] text-slate-400 dark:text-slate-500">
         Leave Branch empty to see every matching college.
+        Use <strong>Special Quota</strong> for Defence / PWD / Orphan seats.
         Select <strong>Female</strong> to also see Ladies-quota seats.
       </p>
 

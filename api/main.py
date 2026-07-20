@@ -44,6 +44,7 @@ from api.filters import (
     SEAT_TYPE_LABELS,
 )
 from api.branch_groups import expand_branch_groups, get_branch_group_options
+from api.special_quota import expand_special_quota, SPECIAL_QUOTA_OPTIONS
 
 # ── App ────────────────────────────────────────────────────────────────────────
 
@@ -115,27 +116,29 @@ class PredictRequest(BaseModel):
     """
     Prediction request.
 
-    category    : friendly key  OPEN | OBC | SC | ST | EWS | NT1 | NT2 | NT3
-                                 VJ | SEBC | DEFENCE | TFWS | PWD | ORPHAN | MI
-    gender      : 'Any' | 'Male' | 'Female'
-                  Male  → excludes all L-prefix categories (Ladies seats)
-                  Female → includes all seats (general + Ladies)
-    stage       : 'I' | 'II' | 'Any'
-    branches    : list of branch group keys (from /filters branch_groups).
-                  Expanded server-side to exact DB branch names.
-                  Omit or pass [] for all branches.
-    region      : region name from REGION_OPTIONS, or 'Any' / omit
-    college_type: value from COLLEGE_TYPE_OPTIONS, or 'Any' / omit
+    category      : reservation category — OPEN | OBC | SC | ST | EWS |
+                    SEBC | NT1 | NT2 | NT3 | VJ | TFWS | MI
+                    (Defence / PWD / Orphan have moved to special_quota)
+    special_quota : None | DEF | PWD | ORPHAN
+                    Combined with category to build the actual DB seat codes.
+    gender        : Any | Male | Female
+                    Male  → excludes all L-prefix categories (Ladies seats)
+                    Female → includes all seats
+    stage         : I | II | Any
+    branches      : list of branch group keys — expanded server-side
+    region        : region name or Any
+    college_type  : college type value or Any
     """
-    method:       str                    = Field(..., pattern="^(percentile|rank)$")
-    value:        float                  = Field(..., gt=0)
-    category:     str                    = Field(...)
-    gender:       str                    = Field(default="Any")
-    stage:        str                    = Field(default="I")
-    branches:     Optional[List[str]]    = None   # list of branch GROUP keys
-    branch:       Optional[str]          = None   # legacy single-branch compat
-    region:       Optional[str]          = None
-    college_type: Optional[str]          = None
+    method:        str                 = Field(..., pattern="^(percentile|rank)$")
+    value:         float               = Field(..., gt=0)
+    category:      str                 = Field(...)
+    special_quota: Optional[str]       = None   # None | DEF | PWD | ORPHAN
+    gender:        str                 = Field(default="Any")
+    stage:         str                 = Field(default="I")
+    branches:      Optional[List[str]] = None
+    branch:        Optional[str]       = None   # legacy compat
+    region:        Optional[str]       = None
+    college_type:  Optional[str]       = None
 
 
 # ── Classification thresholds ──────────────────────────────────────────────────
@@ -158,12 +161,14 @@ def _chance(margin: float) -> str:
     return "Reach"
 
 
-# ── Category order for dropdown ────────────────────────────────────────────────
+# ── Category order for dropdown (reservation only — quota moved to Special Quotas) ──
+# DEFENCE, PWD, ORPHAN removed — they are now handled via special_quota field.
+# MI kept here as it refers to college type (Minority Institute), not a personal quota.
 
 CATEGORY_ORDER = [
-    "OPEN", "OBC", "SC", "ST", "EWS",
-    "SEBC", "NT1", "NT2", "NT3", "VJ",
-    "DEFENCE", "TFWS", "PWD", "ORPHAN", "MI",
+    "OPEN", "OBC", "SEBC", "SC", "ST",
+    "EWS", "NT1", "NT2", "NT3", "VJ",
+    "TFWS", "MI",
 ]
 
 # ── Routes ─────────────────────────────────────────────────────────────────────
@@ -193,6 +198,7 @@ def get_filters():
 
     conn.close()
 
+    # Reservation categories only (quota options are in special_quota_options)
     categories = [
         {"value": key, "label": CATEGORY_LABELS.get(key, key)}
         for key in CATEGORY_ORDER
@@ -206,12 +212,13 @@ def get_filters():
     ]
 
     return {
-        "categories":    categories,
-        "gender_options": gender_options,
-        "stages":        stages,
-        "branch_groups": get_branch_group_options(),
-        "regions":       REGION_OPTIONS,
-        "college_types": COLLEGE_TYPE_OPTIONS,
+        "categories":          categories,
+        "gender_options":      gender_options,
+        "special_quota_options": SPECIAL_QUOTA_OPTIONS,
+        "stages":              stages,
+        "branch_groups":       get_branch_group_options(),
+        "regions":             REGION_OPTIONS,
+        "college_types":       COLLEGE_TYPE_OPTIONS,
     }
 
 
@@ -296,8 +303,33 @@ def predict(req: PredictRequest):
        Within each group: abs(margin) ascending (closest to user score first)
     6. Return up to 200 results with full college metadata
     """
-    seat_codes = get_seat_codes(req.category)
-    if seat_codes is None or len(seat_codes) == 0:
+    # ── Build seat codes ───────────────────────────────────────────────────────
+    # When special_quota is set, the codes come from the quota×category mapping.
+    # When no special_quota, use the normal reservation category codes.
+
+    if req.special_quota and req.special_quota.upper() not in ("NONE", ""):
+        seat_codes = expand_special_quota(req.special_quota, req.category)
+        if seat_codes is None:
+            # Unknown quota key — fall back to normal category
+            seat_codes = get_seat_codes(req.category)
+        elif len(seat_codes) == 0:
+            # Valid quota+category combo but no data in DB
+            return {
+                "total": 0, "shown": 0,
+                "method": req.method, "value": req.value,
+                "category": req.category,
+                "special_quota": req.special_quota,
+                "results": [],
+                "hint": (
+                    f"No data found for {req.special_quota} quota "
+                    f"with {req.category} category. "
+                    "This combination may not exist in the CAP data."
+                ),
+            }
+    else:
+        seat_codes = get_seat_codes(req.category)
+
+    if not seat_codes:
         return {
             "total": 0, "shown": 0,
             "method": req.method, "value": req.value,
