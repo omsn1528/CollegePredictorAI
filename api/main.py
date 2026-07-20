@@ -35,12 +35,15 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
+from typing import List
+
 from api.filters import (
     get_seat_codes,
     CATEGORY_MAP,
     CATEGORY_LABELS,
     SEAT_TYPE_LABELS,
 )
+from api.branch_groups import expand_branch_groups, get_branch_group_options
 
 # ── App ────────────────────────────────────────────────────────────────────────
 
@@ -114,20 +117,25 @@ class PredictRequest(BaseModel):
 
     category    : friendly key  OPEN | OBC | SC | ST | EWS | NT1 | NT2 | NT3
                                  VJ | SEBC | DEFENCE | TFWS | PWD | ORPHAN | MI
-    seat_type   : full DB seat_type value or 'Any'
+    gender      : 'Any' | 'Male' | 'Female'
+                  Male  → excludes all L-prefix categories (Ladies seats)
+                  Female → includes all seats (general + Ladies)
     stage       : 'I' | 'II' | 'Any'
-    branch      : exact branch_name or omit for all branches
+    branches    : list of branch group keys (from /filters branch_groups).
+                  Expanded server-side to exact DB branch names.
+                  Omit or pass [] for all branches.
     region      : region name from REGION_OPTIONS, or 'Any' / omit
     college_type: value from COLLEGE_TYPE_OPTIONS, or 'Any' / omit
     """
-    method:      str           = Field(..., pattern="^(percentile|rank)$")
-    value:       float         = Field(..., gt=0)
-    category:    str           = Field(...)
-    seat_type:   str           = Field(default="Any")
-    stage:       str           = Field(default="I")
-    branch:      Optional[str] = None
-    region:      Optional[str] = None
-    college_type: Optional[str] = None
+    method:       str                    = Field(..., pattern="^(percentile|rank)$")
+    value:        float                  = Field(..., gt=0)
+    category:     str                    = Field(...)
+    gender:       str                    = Field(default="Any")
+    stage:        str                    = Field(default="I")
+    branches:     Optional[List[str]]    = None   # list of branch GROUP keys
+    branch:       Optional[str]          = None   # legacy single-branch compat
+    region:       Optional[str]          = None
+    college_type: Optional[str]          = None
 
 
 # ── Classification thresholds ──────────────────────────────────────────────────
@@ -177,29 +185,11 @@ def get_filters():
     c = conn.cursor()
 
     c.execute("""
-        SELECT DISTINCT branch_name FROM cutoffs
-        WHERE branch_name IS NOT NULL AND branch_name != ''
-        ORDER BY branch_name
-    """)
-    branches = [r[0] for r in c.fetchall()]
-
-    c.execute("""
         SELECT DISTINCT stage FROM cutoffs
         WHERE stage IS NOT NULL AND stage != ''
         ORDER BY stage
     """)
     stages = [r[0] for r in c.fetchall()]
-
-    c.execute("""
-        SELECT DISTINCT seat_type FROM cutoffs
-        WHERE seat_type IS NOT NULL AND seat_type != ''
-        ORDER BY seat_type
-    """)
-    raw_seat_types = [r[0] for r in c.fetchall()]
-    seat_types = [
-        {"value": "Any", "label": "Any (all seat types)"},
-        *[{"value": st, "label": SEAT_TYPE_LABELS.get(st, st)} for st in raw_seat_types],
-    ]
 
     conn.close()
 
@@ -209,12 +199,18 @@ def get_filters():
         if key in CATEGORY_MAP
     ]
 
+    gender_options = [
+        {"value": "Any",    "label": "Any Gender"},
+        {"value": "Male",   "label": "Male"},
+        {"value": "Female", "label": "Female"},
+    ]
+
     return {
-        "categories":   categories,
-        "seat_types":   seat_types,
-        "stages":       stages,
-        "branches":     branches,
-        "regions":      REGION_OPTIONS,
+        "categories":    categories,
+        "gender_options": gender_options,
+        "stages":        stages,
+        "branch_groups": get_branch_group_options(),
+        "regions":       REGION_OPTIONS,
         "college_types": COLLEGE_TYPE_OPTIONS,
     }
 
@@ -326,15 +322,23 @@ def predict(req: PredictRequest):
     """
     params: list = list(seat_codes)
 
-    if req.seat_type and req.seat_type.lower() != "any":
-        query += " AND c.seat_type = ?"
-        params.append(req.seat_type)
+    # Gender filter — Male excludes all L-prefix seat categories (Ladies seats)
+    if req.gender and req.gender.lower() == "male":
+        query += " AND c.category NOT LIKE 'L%'"
 
     if req.stage and req.stage.upper() != "ANY":
         query += " AND c.stage = ?"
         params.append(req.stage)
 
-    if req.branch:
+    # Branch filter — prefer new multi-group list over legacy single branch
+    if req.branches:
+        db_branches = expand_branch_groups(req.branches)
+        if db_branches:
+            ph_b = ",".join("?" * len(db_branches))
+            query += f" AND c.branch_name IN ({ph_b})"
+            params.extend(db_branches)
+    elif req.branch:
+        # Legacy single-branch compatibility
         query += " AND c.branch_name = ?"
         params.append(req.branch)
 
@@ -362,10 +366,8 @@ def predict(req: PredictRequest):
 
     if not rows:
         hint = ""
-        if req.seat_type.lower() != "any":
-            hint = " Try Seat Type = 'Any' to see all available data."
-        elif req.stage.upper() != "ANY":
-            hint = " Try CAP Round = 'Any' to include all rounds."
+        if req.stage.upper() != "ANY":
+            hint = " Try a different CAP Round to include more data."
         return {
             "total": 0, "shown": 0,
             "method": req.method, "value": req.value,

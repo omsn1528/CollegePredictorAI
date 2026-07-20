@@ -1,0 +1,323 @@
+college_code,college_name,branch_code,branch_name,category,rank,percentile,seat_type
+16006,COEP Technological University,1600624210,Computer Science and Engineering,DEFSEBCS,52,99.983377,State Level
+16006,COEP Technological University,1600624210,Computer Science and Engineering,GOPENS,96,99.966611,State Level
+16006,COEP Technological University,1600637210,Electronics and Telecommunication Engg,DEFSEBCS,582,99.7548103,State Level
+16006,COEP Technological University,1600637210,Electronics and Telecommunication Engg,GOPENS,635,99.7311587,State Level
+16006,COEP Technological University,1600629310,Electrical Engineering,GOPENS,1341,99.4863759,State Level
+16006,COEP Technological University,1600661210,Mechanical Engineering,GOPENS,2109,99.2311848,State Level
+16006,COEP Technological University,1600661210,Mechanical Engineering,DEFSEBCS,2207,99.197672,State Level
+6007,"Walchand College of Engineering, Sangli",0600724610,Information Technology,GOPENS,2336,99.156313,State Level
+6175,"Pimpri Chinchwad Education Trust, Pimpri Chinchwad College of Engineering, Pune",0617524510,Computer Engineering,DEFSEBCS,3164,98.8882875,State Level
+6007,"Walchand College of Engineering, Sangli",0600724670U,Information Technology,GOPENS,3181,98.8801555,State Level
+6273,"Bansilal Ramnath Agarawal Charitable Trust's Vishwakarma Institute of Technology, Bibwewadi, Pune",0627324610,Information Technology,DEFSEBCS,3566,98.7592122,State Level
+6175,"Pimpri Chinchwad Education Trust, Pimpri Chinchwad College of Engineering, Pune",0617524510,Computer Engineering,GOPENS,3645,98.7367021,State Level
+6007,"Walchand College of Engineering, Sangli",0600737610,Electronics Engineering,GOPENS,3654,98.7367021,State Level
+6007,"Walchand College of Engineering, Sangli",0600792170U,Artificial Intelligence and Machine Learning,GOPENS,3723,98.7117151,State Level
+16006,COEP Technological University,1600662710,Manufacturing Science and Engineering,GOPENS,3877,98.6602671,State Level
+6273,"Bansilal Ramnath Agarawal Charitable Trust's Vishwakarma Institute of Technology, Bibwewadi, Pune",0627324610,Information Technology,GOPENS,4035,98.6114738,State Level
+16006,COEP Technological University,1600619110,Civil Engineering,GOPENS,4466,98.4718166,State Level
+6273,"Bansilal Ramnath Agarawal Charitable Trust's Vishwakarma Institute of Technology, Bibwewadi, Pune",0627391110,Computer Science and Engineering(Artificial Intelligence and Machine Learning),DEFSEBCS,4561,98.4474421,State Level
+6007,"Walchand College of Engineering, Sangli",0600724670U,Information Technology,DEFRSEBC,4817,98.35843,State Level
+6273,"Bansilal Ramnath Agarawal Charitable Trust's Vishwakarma Institute of Technology, Bibwewadi, Pune",0627391110,Computer Science and Engineering(Artificial Intelligence and Machine Learning),GOPENS,4839,98.3388982,State Level
+6273,"Bansilal Ramnath Agarawal Charitable Trust's Vishwakarma Institute of Technology, Bibwewadi, Pune",0627392710,Computer Engineering (Software Engineering),DEFSEBCS,5084,98.2758621,State Level
+6175,"Pimpri Chinchwad Education Trust, Pimpri Chinchwad College of Engineering, Pune",0617524590L,Computer Engineering,GOPENS,5370,98.1913455,State Level
+6007,"Walchand College of Engineering, Sangli",0600737610,Electronics Engineering,DEFRSEBC,5420,98.167387,State Level
+6007,"Walchand College of Engineering, Sangli",0600721970U,Robotics and Automation,GOPENS,5452,98.1506878,State Level
+6273,"Bansilal Ramnath Agarawal Charitable Trust's Vishwakarma Institute of Technology, Bibwewadi, Pune",0627399510,Artificial Intelligence and Data Science,DEFSEBCS,5574,98.1065552,State Level
+6273,"Bansilal Ramnath Agarawal Charitable Trust's Vishwakarma Institute of Technology, Bibwewadi, Pune",0627391310,Computer Science and Engineering (Artificial Intelligence),DEFSEBCS,5637,98.0953593,State Level
+6007,"Walchand College of Engineering, Sangli",0600724610,Information Technology,DEFRSEBC,5655,98.0941515,State Level
+6273,"Bansilal Ramnath Agarawal Charitable Trust's Vishwakarma Institute of Technology, Bibwewadi, Pune",0627392710,Computer Engineering (Software Engineering),GOPENS,5696,98.0817663,State Level
+6273,"Bansilal Ramnath Agarawal Charitable Trust's Vishwakarma Institute of Technology, Bibwewadi, Pune",0627391210,Computer Science and Engineering(Data Science),DEFSEBCS,5796,98.046875,State Level
+6273,"Bansilal Ramnath Agarawal Charitable Trust's Vishwakarma Institute of Technology, Bibwewadi, Pune",0627391310,Computer Science and Engineering (Artificial Intelligence),GOPENS,5843,98.0320286,State Level
+6272,"Dr. D. Y. Patil Pratishthan's D.Y.Patil College of Engineering Akurdi, Pune",0627224510,Computer Engineering,DEFSEBCS,5955,97.9889245,State Level
+16006,COEP Technological University,1600629310,Electrical Engineering,DEFRSEBC,6059,97.9679189,State Level
+6273,"Bansilal Ramnath Agarawal Charitable Trust's Vishwakarma Institute of Technology, Bibwewadi, Pune",0627399510,Artificial Intelligence and Data Science,GOPENS,6094,97.9324454,State Level
+6273,"Bansilal Ramnath Agarawal Charitable Trust's Vishwakarma Institute of Technology, Bibwewadi, Pune",0627391210,Computer Science and Engineering(Data Science),GOPENS,6324,97.8806679,State Level
+3139,"Vidyalankar Institute of Technology,Wadala, Mumbai",0313924510,Computer Engineering,DEFSEBCS,6338,97.8676964,State Level
+6273,"Bansilal Ramnath Agarawal Charitable Trust's Vishwakarma Institute of Technology, Bibwewadi, Pune",0627337210,Electronics and Telecommunication Engg,GOPENS,7119,97.6202596,State Level
+6273,"Bansilal Ramnath Agarawal Charitable Trust's Vishwakarma Institute of Technology, Bibwewadi, Pune",0627392010,Computer Science and Engineering (Internet of Things and Cyber Security Including Block Chain,GOPENS,7162,97.6037124,State Level
+6272,"Dr. D. Y. Patil Pratishthan's D.Y.Patil College of Engineering Akurdi, Pune",0627224510,Computer Engineering,GOPENS,7164,97.6037124,State Level
+6007,"Walchand College of Engineering, Sangli",0600721970U,Robotics and Automation,DEFRSEBC,7470,97.5087373,State Level
+6175,"Pimpri Chinchwad Education Trust, Pimpri Chinchwad College of Engineering, Pune",0617537210,Electronics and Telecommunication Engg,GOPENS,7666,97.4483647,State Level
+2020,"Shri Guru Gobind Singhji Institute of Engineering and Technology, Nanded",0202024210,Computer Science and Engineering,DEFSEBCS,7979,97.3461799,State Level
+3139,"Vidyalankar Institute of Technology,Wadala, Mumbai",0313924510,Computer Engineering,GOPENS,8040,97.3250291,State Level
+6754,"International Institute of Information Technology (I²IT), Pune.",0675424510,Computer Engineering,GOPENO,8399,97.2109533,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6005,"Government College of Engineering, Karad",0600524610,Information Technology,GOPENS,8470,97.1866689,State Level
+6141,"Jaywant Shikshan Prasarak Mandal's,Rajarshi Shahu College of Engineering, Tathawade, Pune",0614124510,Computer Engineering,DEFSEBCS,8729,97.1271873,State Level
+6272,"Dr. D. Y. Patil Pratishthan's D.Y.Patil College of Engineering Akurdi, Pune",0627224610,Information Technology,GOPENS,8736,97.0734376,State Level
+6272,"Dr. D. Y. Patil Pratishthan's D.Y.Patil College of Engineering Akurdi, Pune",0627299510,Artificial Intelligence and Data Science,GOPENS,9664,96.7963079,State Level
+6822,"Pimpri Chinchwad Education Trust's Pimpri Chinchwad College Of Engineering And Research, Ravet",0682224510,Computer Engineering,GOPENO,9712,96.7727385,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6141,"Jaywant Shikshan Prasarak Mandal's,Rajarshi Shahu College of Engineering, Tathawade, Pune",0614124510,Computer Engineering,GOPENS,9748,96.769616,State Level
+6207,"Dr. D. Y. Patil Unitech Society's Dr. D. Y. Patil Institute of Technology, Pimpri, Pune",0620724510,Computer Engineering,GOPENO,10075,96.6700602,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6146,"MIT Academy of Engineering,Alandi, Pune",0614624510,Computer Engineering,DEFSEBCS,10088,96.6592611,State Level
+6822,"Pimpri Chinchwad Education Trust's Pimpri Chinchwad College Of Engineering And Research, Ravet",0682224510,Computer Engineering,GOPENH,10227,96.6084697,Home University Seats Allotted to Home University Candidates
+3012,"Veermata Jijabai Technological Institute(VJTI), Matunga, Mumbai",0301289610,Textile Technology,GOPENS,10331,96.5964131,State Level
+3139,"Vidyalankar Institute of Technology,Wadala, Mumbai",0313924610,Information Technology,GOPENS,10487,96.5413029,State Level
+16006,COEP Technological University,1600662710,Manufacturing Science and Engineering,DEFRSEBC,11142,96.3424669,State Level
+2020,"Shri Guru Gobind Singhji Institute of Engineering and Technology, Nanded",0202024210,Computer Science and Engineering,GOPENS,11453,96.2109407,State Level
+6214,"K. E. Society's Rajarambapu Institute of Technology, Walwa, Sangli",0621424510,Computer Engineering,DEFSEBCS,11488,96.2034445,State Level
+6146,"MIT Academy of Engineering,Alandi, Pune",0614624510,Computer Engineering,GOPENS,11553,96.1824536,State Level
+6754,"International Institute of Information Technology (I²IT), Pune.",0675424510,Computer Engineering,GOPENH,11906,96.0561858,Home University Seats Allotted to Home University Candidates
+6207,"Dr. D. Y. Patil Unitech Society's Dr. D. Y. Patil Institute of Technology, Pimpri, Pune",0620724510,Computer Engineering,GOPENH,11911,96.0561858,Home University Seats Allotted to Home University Candidates
+6273,"Bansilal Ramnath Agarawal Charitable Trust's Vishwakarma Institute of Technology, Bibwewadi, Pune",0627361210,Mechanical Engineering,GOPENS,12151,95.97045,State Level
+6207,"Dr. D. Y. Patil Unitech Society's Dr. D. Y. Patil Institute of Technology, Pimpri, Pune",0620799510,Artificial Intelligence and Data Science,GOPENO,12312,95.9432049,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6267,"Kolhapur Institute of Technology's College of Engineering(Autonomous), Kolhapur",0626724210,Computer Science and Engineering,GOPENS,12815,95.7554907,State Level
+6005,"Government College of Engineering, Karad",0600537210,Electronics and Telecommunication Engg,GOPENS,13290,95.5827675,State Level
+6139,"Progressive Education Society's Modern College of Engineering, Pune",0613924510,Computer Engineering,GOPENS,13328,95.5794695,State Level
+6177,"Sinhgad College of Engineering, Vadgaon (BK), Pune",0617724510,Computer Engineering,GOPENO,13391,95.5716924,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6272,"Dr. D. Y. Patil Pratishthan's D.Y.Patil College of Engineering Akurdi, Pune",0627237210,Electronics and Telecommunication Engg,GOPENS,13711,95.4728747,State Level
+6175,"Pimpri Chinchwad Education Trust, Pimpri Chinchwad College of Engineering, Pune",0617561210,Mechanical Engineering,GOPENS,13736,95.4632721,State Level
+6175,"Pimpri Chinchwad Education Trust, Pimpri Chinchwad College of Engineering, Pune",0617524510,Computer Engineering,DEFSEBCS,15060,95.0221088,State Level
+6273,"Bansilal Ramnath Agarawal Charitable Trust's Vishwakarma Institute of Technology, Bibwewadi, Pune",0627324610,Information Technology,DEFSEBCS,15091,95.0167998,State Level
+6007,"Walchand College of Engineering, Sangli",0600737610,Electronics Engineering,DEFRSEBC,15259,94.9520217,State Level
+6207,"Dr. D. Y. Patil Unitech Society's Dr. D. Y. Patil Institute of Technology, Pimpri, Pune",0620799510,Artificial Intelligence and Data Science,GOPENH,15393,94.891387,Home University Seats Allotted to Home University Candidates
+6272,"Dr. D. Y. Patil Pratishthan's D.Y.Patil College of Engineering Akurdi, Pune",0627221910,Robotics and Automation,GOPENS,15453,94.8378933,State Level
+6177,"Sinhgad College of Engineering, Vadgaon (BK), Pune",0617724510,Computer Engineering,GOPENH,16048,94.675361,Home University Seats Allotted to Home University Candidates
+6207,"Dr. D. Y. Patil Unitech Society's Dr. D. Y. Patil Institute of Technology, Pimpri, Pune",0620737210,Electronics and Telecommunication Engg,GOPENO,16593,94.5198836,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6273,"Bansilal Ramnath Agarawal Charitable Trust's Vishwakarma Institute of Technology, Bibwewadi, Pune",0627346410,Instrumentation and Control Engineering,GOPENS,16768,94.4433332,State Level
+6139,"Progressive Education Society's Modern College of Engineering, Pune",0613992110,Artificial Intelligence and Machine Learning,GOPENS,17574,94.163061,State Level
+6005,"Government College of Engineering, Karad",0600561210,Mechanical Engineering,GOPENS,17681,94.115178,State Level
+6281,"Modern Education Society's Wadia College of Engineering, Pune",0628124510,Computer Engineering,GOPENO,17950,94.0591659,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6146,"MIT Academy of Engineering,Alandi, Pune",0614637210,Electronics and Telecommunication Engg,DEFSEBCS,18177,93.9690933,State Level
+6267,"Kolhapur Institute of Technology's College of Engineering(Autonomous), Kolhapur",0626791110,Computer Science and Engineering(Artificial Intelligence and Machine Learning),GOPENS,18306,93.9032684,State Level
+6178,"Sinhgad Technical Education Society's Smt. Kashibai Navale College of Engineering,Vadgaon,Pune",0617824510,Computer Engineering,GOPENO,18859,93.7458444,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6005,"Government College of Engineering, Karad",0600524610,Information Technology,DEFRSEBC,18939,93.7135944,State Level
+6281,"Modern Education Society's Wadia College of Engineering, Pune",0628124510,Computer Engineering,GOPENH,19054,93.6811474,Home University Seats Allotted to Home University Candidates
+6273,"Bansilal Ramnath Agarawal Charitable Trust's Vishwakarma Institute of Technology, Bibwewadi, Pune",0627391310,Computer Science and Engineering (Artificial Intelligence),DEFSEBCS,19236,93.6359026,State Level
+3190,"Terna Engineering College, Nerul, Navi Mumbai",0319024510,Computer Engineering,GOPENH,19337,93.5406895,Home University Seats Allotted to Home University Candidates
+6214,"K. E. Society's Rajarambapu Institute of Technology, Walwa, Sangli",0621424510,Computer Engineering,GOPENS,20264,93.2547779,State Level
+6273,"Bansilal Ramnath Agarawal Charitable Trust's Vishwakarma Institute of Technology, Bibwewadi, Pune",0627337210,Electronics and Telecommunication Engg,DEFSEBCS,20282,93.2547779,State Level
+2020,"Shri Guru Gobind Singhji Institute of Engineering and Technology, Nanded",0202037210,Electronics and Telecommunication Engg,GOPENS,20306,93.2403522,State Level
+6273,"Bansilal Ramnath Agarawal Charitable Trust's Vishwakarma Institute of Technology, Bibwewadi, Pune",0627399510,Artificial Intelligence and Data Science,DEFSEBCS,20376,93.2178631,State Level
+6146,"MIT Academy of Engineering,Alandi, Pune",0614637210,Electronics and Telecommunication Engg,GOPENS,20543,93.1559091,State Level
+6207,"Dr. D. Y. Patil Unitech Society's Dr. D. Y. Patil Institute of Technology, Pimpri, Pune",0620737210,Electronics and Telecommunication Engg,GOPENH,20704,93.0771189,Home University Seats Allotted to Home University Candidates
+6276,"MKSSS's Cummins College of Engineering for Women, Karvenagar,Pune",0627637250F,Electronics and Telecommunication Engg,DEFSEBCS,21253,92.9153295,State Level
+3187,"N.Y.S.S.'s Datta Meghe College of Engineering, Airoli, Navi Mumbai",0318724510,Computer Engineering,GOPENH,21454,92.8488216,Home University Seats Allotted to Home University Candidates
+6005,"Government College of Engineering, Karad",0600519110,Civil Engineering,GOPENS,21555,92.8098753,State Level
+6178,"Sinhgad Technical Education Society's Smt. Kashibai Navale College of Engineering,Vadgaon,Pune",0617824510,Computer Engineering,GOPENH,21823,92.7108008,Home University Seats Allotted to Home University Candidates
+6139,"Progressive Education Society's Modern College of Engineering, Pune",0613937210,Electronics and Telecommunication Engg,GOPENS,22390,92.5598125,State Level
+6822,"Pimpri Chinchwad Education Trust's Pimpri Chinchwad College Of Engineering And Research, Ravet",0682224510,Computer Engineering,DEFRSEBC,22407,92.5368222,State Level
+5004,"Government College of Engineering, Jalgaon",0500424510,Computer Engineering,GOPENS,22965,92.33546,State Level
+16006,COEP Technological University,1600619110,Civil Engineering,DEFRSEBC,22982,92.3221052,State Level
+6214,"K. E. Society's Rajarambapu Institute of Technology, Walwa, Sangli",0621456810,Computer Science and Information Technology,GOPENS,23018,92.3221052,State Level
+6272,"Dr. D. Y. Patil Pratishthan's D.Y.Patil College of Engineering Akurdi, Pune",0627224510,Computer Engineering,DEFSEBCS,23232,92.2801912,State Level
+6310,"Nutan Maharashtra Vidya Prasarak Mandal, Nutan Maharashtra Institute of Engineering &Technology, Talegaon station, Pune",0631024510,Computer Engineering,GOPENO,23281,92.2550706,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6273,"Bansilal Ramnath Agarawal Charitable Trust's Vishwakarma Institute of Technology, Bibwewadi, Pune",0627391110,Computer Science and Engineering(Artificial Intelligence and Machine Learning),DEFSEBCS,23370,92.2405432,State Level
+6007,"Walchand College of Engineering, Sangli",0600721970U,Robotics and Automation,DEFRSEBC,24013,91.9723529,State Level
+6732,"Ajeenkya DY Patil School of Engineering, Lohegaon, Pune",0673224510,Computer Engineering,GOPENO,24217,91.9365609,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6284,"Vidya Pratishthan's Kamalnayan Bajaj Institute of Engineering & Technology, Baramati Dist.Pune",0628424610,Information Technology,GOPENS,24224,91.9365609,State Level
+6310,"Nutan Maharashtra Vidya Prasarak Mandal, Nutan Maharashtra Institute of Engineering &Technology, Talegaon station, Pune",0631024210,Computer Science and Engineering,GOPENO,24644,91.7923783,Other Than Home University Seats Allotted to Other Than Home University Candidates
+16006,COEP Technological University,1600662710,Manufacturing Science and Engineering,DEFRSEBC,24999,91.6345444,State Level
+6273,"Bansilal Ramnath Agarawal Charitable Trust's Vishwakarma Institute of Technology, Bibwewadi, Pune",0627391210,Computer Science and Engineering(Data Science),DEFSEBCS,25091,91.6275203,State Level
+6310,"Nutan Maharashtra Vidya Prasarak Mandal, Nutan Maharashtra Institute of Engineering &Technology, Talegaon station, Pune",0631024510,Computer Engineering,GOPENH,25130,91.6275203,Home University Seats Allotted to Home University Candidates
+6177,"Sinhgad College of Engineering, Vadgaon (BK), Pune",0617737210,Electronics and Telecommunication Engg,GOPENO,25233,91.5656321,Other Than Home University Seats Allotted to Other Than Home University Candidates
+3187,"N.Y.S.S.'s Datta Meghe College of Engineering, Airoli, Navi Mumbai",0318724610,Information Technology,GOPENH,25357,91.5509861,Home University Seats Allotted to Home University Candidates
+6187,"Sinhgad Academy of Engineering, Kondhwa (BK) Kondhwa-Saswad Road, Pune",0618724510,Computer Engineering,GOPENO,25812,91.3238751,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6281,"Modern Education Society's Wadia College of Engineering, Pune",0628137210,Electronics and Telecommunication Engg,GOPENO,26012,91.2741634,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6122,"TSSMS's Pd. Vasantdada Patil Institute of Technology, Bavdhan, Pune",0612224510,Computer Engineering,GOPENO,26192,91.2510363,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6276,"MKSSS's Cummins College of Engineering for Women, Karvenagar,Pune",0627637250F,Electronics and Telecommunication Engg,DEFSEBCS,26643,91.0655077,State Level
+6207,"Dr. D. Y. Patil Unitech Society's Dr. D. Y. Patil Institute of Technology, Pimpri, Pune",0620724510,Computer Engineering,DEFSEBCS,26781,90.9569654,State Level
+6311,"Jayawant Shikshan Prasarak Mandal, Bhivarabai Sawant Institute of Technology & Research, Wagholi",0631124510,Computer Engineering,GOPENO,26919,90.9377099,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6991,"Dr. D.Y. Patil Technical Campus, Varale, Talegaon, Pune",0699156610,Computer Science,GOPENO,26940,90.9377099,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6141,"Jaywant Shikshan Prasarak Mandal's,Rajarshi Shahu College of Engineering, Tathawade, Pune",0614124510,Computer Engineering,DEFSEBCS,27059,90.9017918,State Level
+6267,"Kolhapur Institute of Technology's College of Engineering(Autonomous), Kolhapur",0626726210,Computer Science and Business Systems,GOPENS,27285,90.8331157,State Level
+6214,"K. E. Society's Rajarambapu Institute of Technology, Walwa, Sangli",0621424510,Computer Engineering,DEFRSEBC,27310,90.8331157,State Level
+6273,"Bansilal Ramnath Agarawal Charitable Trust's Vishwakarma Institute of Technology, Bibwewadi, Pune",0627392710,Computer Engineering (Software Engineering),DEFSEBCS,27373,90.8293494,State Level
+3139,"Vidyalankar Institute of Technology,Wadala, Mumbai",0313924510,Computer Engineering,DEFSEBCS,27703,90.7468896,State Level
+6179,"Indira College of Engineering & Management, Pune",0617924510,Computer Engineering,GOPENS,28044,90.5913294,State Level
+3012,"Veermata Jijabai Technological Institute(VJTI), Matunga, Mumbai",0301289610,Textile Technology,DEFRSEBC,28069,90.52636,State Level
+3190,"Terna Engineering College, Nerul, Navi Mumbai",0319024510,Computer Engineering,GOPENO,28534,90.4057549,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6754,"International Institute of Information Technology (I²IT), Pune.",0675424510,Computer Engineering,DEFSEBCS,28685,90.3886926,State Level
+6273,"Bansilal Ramnath Agarawal Charitable Trust's Vishwakarma Institute of Technology, Bibwewadi, Pune",0627392010,Computer Science and Engineering (Internet of Things and Cyber Security Including Block Chain,DEFSEBCS,28690,90.3847828,State Level
+5108,"Maratha Vidya Prasarak Samaj's Karmaveer Adv. Baburao Ganpatrao Thakare College Of Engineering, Nashik",0510824510,Computer Engineering,GOPENS,28693,90.3847828,State Level
+6732,"Ajeenkya DY Patil School of Engineering, Lohegaon, Pune",0673299510,Artificial Intelligence and Data Science,GOPENO,28781,90.3847828,Other Than Home University Seats Allotted to Other Than Home University Candidates
+3139,"Vidyalankar Institute of Technology,Wadala, Mumbai",0313924610,Information Technology,DEFRSEBC,28908,90.3308397,State Level
+6732,"Ajeenkya DY Patil School of Engineering, Lohegaon, Pune",0673224510,Computer Engineering,GOPENH,29367,90.0992619,Home University Seats Allotted to Home University Candidates
+6185,Sinhgad Institute of Technology,0618524510,Computer Engineering,GOPENO,29455,90.0772352,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6175,"Pimpri Chinchwad Education Trust, Pimpri Chinchwad College of Engineering, Pune",0617537210,Electronics and Telecommunication Engg,DEFSEBCS,29467,90.0724101,State Level
+6005,"Government College of Engineering, Karad",0600537210,Electronics and Telecommunication Engg,DEFRSEBC,29486,90.0724101,State Level
+6122,"TSSMS's Pd. Vasantdada Patil Institute of Technology, Bavdhan, Pune",0612224510,Computer Engineering,GOPENH,29561,90.0185936,Home University Seats Allotted to Home University Candidates
+3194,"Vidyavardhini's College of Engineering and Technology, Vasai",0319491210,Computer Science and Engineering(Data Science),GOPENH,29856,89.9248303,Home University Seats Allotted to Home University Candidates
+3187,"N.Y.S.S.'s Datta Meghe College of Engineering, Airoli, Navi Mumbai",0318799510,Artificial Intelligence and Data Science,GOPENH,30012,89.8898358,Home University Seats Allotted to Home University Candidates
+6755,"JSPM Narhe Technical Campus, Pune.",0675537210,Electronics and Telecommunication Engg,GOPENO,30076,89.8755527,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6822,"Pimpri Chinchwad Education Trust's Pimpri Chinchwad College Of Engineering And Research, Ravet",0682224510,Computer Engineering,DEFSEBCS,30106,89.8755527,State Level
+6281,"Modern Education Society's Wadia College of Engineering, Pune",0628137210,Electronics and Telecommunication Engg,GOPENH,30340,89.7974248,Home University Seats Allotted to Home University Candidates
+6272,"Dr. D. Y. Patil Pratishthan's D.Y.Patil College of Engineering Akurdi, Pune",0627224610,Information Technology,DEFSEBCS,30388,89.778798,State Level
+6177,"Sinhgad College of Engineering, Vadgaon (BK), Pune",0617737210,Electronics and Telecommunication Engg,GOPENH,30983,89.4907774,Home University Seats Allotted to Home University Candidates
+6310,"Nutan Maharashtra Vidya Prasarak Mandal, Nutan Maharashtra Institute of Engineering &Technology, Talegaon station, Pune",0631024210,Computer Science and Engineering,GOPENH,30999,89.4907774,Home University Seats Allotted to Home University Candidates
+6272,"Dr. D. Y. Patil Pratishthan's D.Y.Patil College of Engineering Akurdi, Pune",0627299510,Artificial Intelligence and Data Science,DEFSEBCS,31435,89.3321697,State Level
+6179,"Indira College of Engineering & Management, Pune",0617999510,Artificial Intelligence and Data Science,GOPENS,31518,89.3223371,State Level
+3187,"N.Y.S.S.'s Datta Meghe College of Engineering, Airoli, Navi Mumbai",0318724510,Computer Engineering,GOPENO,31593,89.3071786,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6649,"TSSM's Bhivarabai Sawant College of Engineering and Research, Narhe, Pune",0664924510,Computer Engineering,GOPENO,31903,89.2602313,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6178,"Sinhgad Technical Education Society's Smt. Kashibai Navale College of Engineering,Vadgaon,Pune",0617837210,Electronics and Telecommunication Engg,GOPENO,32663,88.9266712,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6222,"Dattajirao Kadam Technical Education Society's Textile & Engineering Institute, Ichalkaranji.",0622226310,Artificial Intelligence (AI) and Data Science,GOPENS,32852,88.890236,State Level
+6206,"Pune District Education Association's College of Engineering, Manjari(Bk), Hadapsar, Pune",0620624510,Computer Engineering,GOPENO,33076,88.7794539,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6187,"Sinhgad Academy of Engineering, Kondhwa (BK) Kondhwa-Saswad Road, Pune",0618724510,Computer Engineering,GOPENH,33630,88.6037289,Home University Seats Allotted to Home University Candidates
+6177,"Sinhgad College of Engineering, Vadgaon (BK), Pune",0617724510,Computer Engineering,DEFSEBCS,33659,88.6037289,State Level
+6298,"Zeal Education Society's Zeal College of Engineering & Reserch, Narhe, Pune",0629824510,Computer Engineering,GOPENS,34172,88.5013511,State Level
+1002,"Government College of Engineering, Amravati",0100219110,Civil Engineering,GOPENS,34240,88.5013511,State Level
+6250,"D.Y. Patil College of Engineering and Technology, Kolhapur",0625024210,Computer Science and Engineering,GOPENS,34555,88.1925789,State Level
+6146,"MIT Academy of Engineering,Alandi, Pune",0614619110,Civil Engineering,GOPENS,34594,88.1925789,State Level
+6207,"Dr. D. Y. Patil Unitech Society's Dr. D. Y. Patil Institute of Technology, Pimpri, Pune",0620761210,Mechanical Engineering,GOPENO,34646,88.1886477,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6311,"Jayawant Shikshan Prasarak Mandal, Bhivarabai Sawant Institute of Technology & Research, Wagholi",0631124510,Computer Engineering,GOPENH,34712,88.1886477,Home University Seats Allotted to Home University Candidates
+6178,"Sinhgad Technical Education Society's Smt. Kashibai Navale College of Engineering,Vadgaon,Pune",0617824510,Computer Engineering,DEFRSEBC,35155,88.1140239,State Level
+6267,"Kolhapur Institute of Technology's College of Engineering(Autonomous), Kolhapur",0626729310,Electrical Engineering,GOPENS,35198,88.0535835,State Level
+6732,"Ajeenkya DY Patil School of Engineering, Lohegaon, Pune",0673299510,Artificial Intelligence and Data Science,GOPENH,35222,88.0535835,Home University Seats Allotted to Home University Candidates
+6991,"Dr. D.Y. Patil Technical Campus, Varale, Talegaon, Pune",0699199510,Artificial Intelligence and Data Science,GOPENO,35330,88.0525374,Other Than Home University Seats Allotted to Other Than Home University Candidates
+3042,"Loknete Shamrao Peje Government College of Engineering, Ratnagiri",0304299510,Artificial Intelligence and Data Science,GOPENO,35987,87.8152279,Other Than Home University Seats Allotted to Other Than Home University Candidates
+3175,"M.G.M.'s College of Engineering and Technology, Kamothe, Navi Mumbai",0317524510,Computer Engineering,GOPENH,36060,87.8152279,Home University Seats Allotted to Home University Candidates
+6284,"Vidya Pratishthan's Kamalnayan Bajaj Institute of Engineering & Technology, Baramati Dist.Pune",0628437210,Electronics and Telecommunication Engg,GOPENS,36492,87.5123219,State Level
+6272,"Dr. D. Y. Patil Pratishthan's D.Y.Patil College of Engineering Akurdi, Pune",0627237210,Electronics and Telecommunication Engg,DEFSEBCS,36547,87.5123219,State Level
+6207,"Dr. D. Y. Patil Unitech Society's Dr. D. Y. Patil Institute of Technology, Pimpri, Pune",0620799510,Artificial Intelligence and Data Science,DEFSEBCS,36618,87.5036363,State Level
+6139,"Progressive Education Society's Modern College of Engineering, Pune",0613924510,Computer Engineering,DEFSEBCS,37172,87.4463921,State Level
+6267,"Kolhapur Institute of Technology's College of Engineering(Autonomous), Kolhapur",0626724210,Computer Science and Engineering,DEFSEBCS,37412,87.295318,State Level
+6139,"Progressive Education Society's Modern College of Engineering, Pune",0613992110,Artificial Intelligence and Machine Learning,DEFRSEBC,37542,87.2784734,State Level
+6207,"Dr. D. Y. Patil Unitech Society's Dr. D. Y. Patil Institute of Technology, Pimpri, Pune",0620761210,Mechanical Engineering,GOPENH,37615,87.1564824,Home University Seats Allotted to Home University Candidates
+6185,Sinhgad Institute of Technology,0618524510,Computer Engineering,GOPENH,38570,86.8244074,Home University Seats Allotted to Home University Candidates
+6184,"K. J.'s Educational Institut Trinity College of Engineering and Research, Pisoli, Haveli",0618424510,Computer Engineering,GOPENO,38633,86.8244074,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6250,"D.Y. Patil College of Engineering and Technology, Kolhapur",0625091110,Computer Science and Engineering(Artificial Intelligence and Machine Learning),GOPENS,39595,86.5260265,State Level
+6281,"Modern Education Society's Wadia College of Engineering, Pune",0628124510,Computer Engineering,DEFSEBCS,39881,86.2657912,State Level
+6281,"Modern Education Society's Wadia College of Engineering, Pune",0628124510,Computer Engineering,DEFRSEBC,40115,86.2190813,State Level
+6187,"Sinhgad Academy of Engineering, Kondhwa (BK) Kondhwa-Saswad Road, Pune",0618737210,Electronics and Telecommunication Engg,GOPENO,40683,86.1322362,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6732,"Ajeenkya DY Patil School of Engineering, Lohegaon, Pune",0673237210,Electronics and Telecommunication Engg,GOPENO,40973,86.0755637,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6298,"Zeal Education Society's Zeal College of Engineering & Reserch, Narhe, Pune",0629824610,Information Technology,GOPENS,41268,85.9343121,State Level
+6283,"Annasaheb Dange College of Engineering and Technology, Ashta, Sangli",0628324210,Computer Science and Engineering,GOPENS,41730,85.7455441,State Level
+6281,"Modern Education Society's Wadia College of Engineering, Pune",0628137210,Electronics and Telecommunication Engg,DEFSEBCS,41848,85.5352459,State Level
+3187,"N.Y.S.S.'s Datta Meghe College of Engineering, Airoli, Navi Mumbai",0318724610,Information Technology,GOPENO,42225,85.4541675,Other Than Home University Seats Allotted to Other Than Home University Candidates
+3187,"N.Y.S.S.'s Datta Meghe College of Engineering, Airoli, Navi Mumbai",0318799510,Artificial Intelligence and Data Science,GOPENO,42377,85.4383663,Other Than Home University Seats Allotted to Other Than Home University Candidates
+3175,"M.G.M.'s College of Engineering and Technology, Kamothe, Navi Mumbai",0317524510,Computer Engineering,GOPENO,42579,85.4082122,Other Than Home University Seats Allotted to Other Than Home University Candidates
+2020,"Shri Guru Gobind Singhji Institute of Engineering and Technology, Nanded",0202024210,Computer Science and Engineering,DEFSEBCS,42713,85.3822102,State Level
+6649,"TSSM's Bhivarabai Sawant College of Engineering and Research, Narhe, Pune",0664924510,Computer Engineering,GOPENH,42857,85.3426422,Home University Seats Allotted to Home University Candidates
+6207,"Dr. D. Y. Patil Unitech Society's Dr. D. Y. Patil Institute of Technology, Pimpri, Pune",0620737210,Electronics and Telecommunication Engg,DEFSEBCS,43123,85.2662319,State Level
+6298,"Zeal Education Society's Zeal College of Engineering & Reserch, Narhe, Pune",0629899510,Artificial Intelligence and Data Science,GOPENS,43187,85.2572473,State Level
+3139,"Vidyalankar Institute of Technology,Wadala, Mumbai",0313924610,Information Technology,DEFSEBCS,43242,85.2572473,State Level
+6276,"MKSSS's Cummins College of Engineering for Women, Karvenagar,Pune",0627624550F,Computer Engineering,DEFSEBCS,43561,85.0982359,State Level
+6178,"Sinhgad Technical Education Society's Smt. Kashibai Navale College of Engineering,Vadgaon,Pune",0617824510,Computer Engineering,DEFRSEBC,43727,85.0743746,State Level
+6178,"Sinhgad Technical Education Society's Smt. Kashibai Navale College of Engineering,Vadgaon,Pune",0617837210,Electronics and Telecommunication Engg,GOPENH,43830,84.886137,Home University Seats Allotted to Home University Candidates
+6284,"Vidya Pratishthan's Kamalnayan Bajaj Institute of Engineering & Technology, Baramati Dist.Pune",0628424610,Information Technology,DEFRSEBC,44504,84.6402007,State Level
+6141,"Jaywant Shikshan Prasarak Mandal's,Rajarshi Shahu College of Engineering, Tathawade, Pune",0614119110,Civil Engineering,GOPENS,45075,84.524207,State Level
+6649,"TSSM's Bhivarabai Sawant College of Engineering and Research, Narhe, Pune",0664937210,Electronics and Telecommunication Engg,GOPENO,45134,84.524207,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6267,"Kolhapur Institute of Technology's College of Engineering(Autonomous), Kolhapur",0626791110,Computer Science and Engineering(Artificial Intelligence and Machine Learning),DEFRSEBC,45173,84.5114907,State Level
+6214,"K. E. Society's Rajarambapu Institute of Technology, Walwa, Sangli",0621429310,Electrical Engineering,GOPENS,45176,84.5114907,State Level
+6991,"Dr. D.Y. Patil Technical Campus, Varale, Talegaon, Pune",0699184410,Electronics and Computer Engineering,GOPENO,45507,84.3938885,Other Than Home University Seats Allotted to Other Than Home University Candidates
+3033,"Dr. Babasaheb Ambedkar Technological University, Lonere",0303324610,Information Technology,GOPENS,45570,84.3938885,State Level
+6178,"Sinhgad Technical Education Society's Smt. Kashibai Navale College of Engineering,Vadgaon,Pune",0617824510,Computer Engineering,DEFSEBCS,46247,84.1907754,State Level
+6206,"Pune District Education Association's College of Engineering, Manjari(Bk), Hadapsar, Pune",0620624510,Computer Engineering,GOPENH,46672,83.9659115,Home University Seats Allotted to Home University Candidates
+2113,"G. S. Mandal's Maharashtra Institute of Technology, Aurangabad",0211324210,Computer Science and Engineering,GOPENS,46828,83.752973,State Level
+6310,"Nutan Maharashtra Vidya Prasarak Mandal, Nutan Maharashtra Institute of Engineering &Technology, Talegaon station, Pune",0631024210,Computer Science and Engineering,DEFRSEBC,47255,83.7440631,State Level
+6177,"Sinhgad College of Engineering, Vadgaon (BK), Pune",0617737210,Electronics and Telecommunication Engg,DEFRSEBC,47508,83.639399,State Level
+6273,"Bansilal Ramnath Agarawal Charitable Trust's Vishwakarma Institute of Technology, Bibwewadi, Pune",0627346410,Instrumentation and Control Engineering,DEFRSEBC,47984,83.5369475,State Level
+6268,"Tatyasaheb Kore Institute of Engineering and Technology, Warananagar",0626824210,Computer Science and Engineering,GOPENS,48267,83.5013309,State Level
+6146,"MIT Academy of Engineering,Alandi, Pune",0614637210,Electronics and Telecommunication Engg,DEFSEBCS,48478,83.4009466,State Level
+6005,"Government College of Engineering, Karad",0600561210,Mechanical Engineering,DEFRSEBC,49022,83.032746,State Level
+6808,"Keystone School of Engineering, Pune",0680824510,Computer Engineering,GOPENO,49566,82.7820291,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6185,Sinhgad Institute of Technology,0618524510,Computer Engineering,DEFRSEBC,49689,82.7820291,State Level
+6755,"JSPM Narhe Technical Campus, Pune.",0675537210,Electronics and Telecommunication Engg,GOPENH,49780,82.7778711,Home University Seats Allotted to Home University Candidates
+6272,"Dr. D. Y. Patil Pratishthan's D.Y.Patil College of Engineering Akurdi, Pune",0627221910,Robotics and Automation,DEFRSEBC,50037,82.7099252,State Level
+6184,"K. J.'s Educational Institut Trinity College of Engineering and Research, Pisoli, Haveli",0618424510,Computer Engineering,GOPENH,50110,82.7099252,Home University Seats Allotted to Home University Candidates
+6839,"Dr. D Y Patil Pratishthan's College of Engineering, Kolhapur",0683924210,Computer Science and Engineering,GOPENO,50196,82.7090241,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6223,"Pradnya Niketan Education Society's Nagesh Karajagi Orchid College of Engineering & Technology, Solapur",0622324210,Computer Science and Engineering,GOPENS,51216,82.2448555,State Level
+6732,"Ajeenkya DY Patil School of Engineering, Lohegaon, Pune",0673237210,Electronics and Telecommunication Engg,GOPENH,51712,82.1493863,Home University Seats Allotted to Home University Candidates
+5004,"Government College of Engineering, Jalgaon",0500424510,Computer Engineering,DEFRSEBC,52114,81.934184,State Level
+6288,"Bharati Vidyapeeth's College of Engineering, Kolhapur",0628824210,Computer Science and Engineering,GOPENO,52406,81.8420405,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6288,"Bharati Vidyapeeth's College of Engineering, Kolhapur",0628824210,Computer Science and Engineering,GOPENH,52464,81.8151897,Home University Seats Allotted to Home University Candidates
+3194,"Vidyavardhini's College of Engineering and Technology, Vasai",0319491210,Computer Science and Engineering(Data Science),GOPENO,52626,81.7887587,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6310,"Nutan Maharashtra Vidya Prasarak Mandal, Nutan Maharashtra Institute of Engineering &Technology, Talegaon station, Pune",0631024510,Computer Engineering,DEFSEBCS,52766,81.7658119,State Level
+3033,"Dr. Babasaheb Ambedkar Technological University, Lonere",0303324613K,Information Technology,GOPENS,52940,81.7658119,State Level
+6732,"Ajeenkya DY Patil School of Engineering, Lohegaon, Pune",0673224510,Computer Engineering,DEFSEBCS,53715,81.3894523,State Level
+6273,"Bansilal Ramnath Agarawal Charitable Trust's Vishwakarma Institute of Technology, Bibwewadi, Pune",0627346410,Instrumentation and Control Engineering,DEFSEBCS,53974,81.3738935,State Level
+6270,"Rayat Shikshan Sanstha's Karmaveer Bhaurao Patil College of Engineering, Satara",0627024210,Computer Science and Engineering,GOPENH,55697,80.6344635,Home University Seats Allotted to Home University Candidates
+6185,Sinhgad Institute of Technology,0618524510,Computer Engineering,DEFSEBCS,55845,80.5929134,State Level
+6187,"Sinhgad Academy of Engineering, Kondhwa (BK) Kondhwa-Saswad Road, Pune",0618737210,Electronics and Telecommunication Engg,GOPENH,55949,80.5929134,Home University Seats Allotted to Home University Candidates
+6005,"Government College of Engineering, Karad",0600519110,Civil Engineering,DEFRSEBC,56377,80.4298831,State Level
+6214,"K. E. Society's Rajarambapu Institute of Technology, Walwa, Sangli",0621421910,Robotics and Automation,GOPENS,56827,80.2743712,State Level
+6122,"TSSMS's Pd. Vasantdada Patil Institute of Technology, Bavdhan, Pune",0612224510,Computer Engineering,DEFRSEBC,57420,80.0615027,State Level
+6267,"Kolhapur Institute of Technology's College of Engineering(Autonomous), Kolhapur",0626791110,Computer Science and Engineering(Artificial Intelligence and Machine Learning),DEFSEBCS,58282,79.6526596,State Level
+6991,"Dr. D.Y. Patil Technical Campus, Varale, Talegaon, Pune",0699199510,Artificial Intelligence and Data Science,GOPENH,58321,79.6526596,Home University Seats Allotted to Home University Candidates
+6991,"Dr. D.Y. Patil Technical Campus, Varale, Talegaon, Pune",0699156610,Computer Science,GOPENH,59175,79.4055287,Home University Seats Allotted to Home University Candidates
+6319,"Shahajirao Patil Vikas Pratishthan, S.B.Patil College of Engineering, Vangali, Tal. Indapur",0631924510,Computer Engineering,GOPENO,59643,79.1872032,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6839,"Dr. D Y Patil Pratishthan's College of Engineering, Kolhapur",0683924210,Computer Science and Engineering,GOPENH,59871,79.1318865,Home University Seats Allotted to Home University Candidates
+6273,"Bansilal Ramnath Agarawal Charitable Trust's Vishwakarma Institute of Technology, Bibwewadi, Pune",0627361210,Mechanical Engineering,DEFSEBCS,60083,79.0646435,State Level
+6179,"Indira College of Engineering & Management, Pune",0617924510,Computer Engineering,DEFSEBCS,60298,78.9969285,State Level
+6298,"Zeal Education Society's Zeal College of Engineering & Reserch, Narhe, Pune",0629824510,Computer Engineering,DEFSEBCS,60603,78.9173428,State Level
+6732,"Ajeenkya DY Patil School of Engineering, Lohegaon, Pune",0673299510,Artificial Intelligence and Data Science,DEFSEBCS,60643,78.9173428,State Level
+6649,"TSSM's Bhivarabai Sawant College of Engineering and Research, Narhe, Pune",0664937210,Electronics and Telecommunication Engg,GOPENH,60975,78.81049,Home University Seats Allotted to Home University Candidates
+3190,"Terna Engineering College, Nerul, Navi Mumbai",0319024510,Computer Engineering,DEFSEBCS,61612,78.4440843,State Level
+6634,"KJEI's Trinity Academy of Engineering, Yewalewadi, Pune",0663437210,Electronics and Telecommunication Engg,GOPENO,61655,78.4440843,Other Than Home University Seats Allotted to Other Than Home University Candidates
+3187,"N.Y.S.S.'s Datta Meghe College of Engineering, Airoli, Navi Mumbai",0318724610,Information Technology,DEFRSEBC,63188,77.8250739,State Level
+6808,"Keystone School of Engineering, Pune",0680824510,Computer Engineering,GOPENH,63697,77.7634641,Home University Seats Allotted to Home University Candidates
+6178,"Sinhgad Technical Education Society's Smt. Kashibai Navale College of Engineering,Vadgaon,Pune",0617837210,Electronics and Telecommunication Engg,DEFRSEBC,64268,77.5959933,State Level
+6122,"TSSMS's Pd. Vasantdada Patil Institute of Technology, Bavdhan, Pune",0612224510,Computer Engineering,DEFSEBCS,64520,77.2074577,State Level
+6177,"Sinhgad College of Engineering, Vadgaon (BK), Pune",0617737210,Electronics and Telecommunication Engg,DEFRSEBC,65284,76.7997668,State Level
+6250,"D.Y. Patil College of Engineering and Technology, Kolhapur",0625024210,Computer Science and Engineering,DEFSEBCS,68126,75.8854903,State Level
+6187,"Sinhgad Academy of Engineering, Kondhwa (BK) Kondhwa-Saswad Road, Pune",0618724510,Computer Engineering,DEFSEBCS,68323,75.7359803,State Level
+6220,"Shri Vithal Education and Research Institute's College of Engineering, Pandharpur",0622029310,Electrical Engineering,GOPENS,69331,75.3516004,State Level
+3042,"Loknete Shamrao Peje Government College of Engineering, Ratnagiri",0304299510,Artificial Intelligence and Data Science,GOPENH,69339,75.3516004,Home University Seats Allotted to Home University Candidates
+6214,"K. E. Society's Rajarambapu Institute of Technology, Walwa, Sangli",0621456810,Computer Science and Information Technology,DEFRSEBC,70110,75.0114283,State Level
+6175,"Pimpri Chinchwad Education Trust, Pimpri Chinchwad College of Engineering, Pune",0617561210,Mechanical Engineering,DEFSEBCS,71257,74.5088207,State Level
+6634,"KJEI's Trinity Academy of Engineering, Yewalewadi, Pune",0663437210,Electronics and Telecommunication Engg,GOPENH,71297,74.5088207,Home University Seats Allotted to Home University Candidates
+6270,"Rayat Shikshan Sanstha's Karmaveer Bhaurao Patil College of Engineering, Satara",0627024210,Computer Science and Engineering,GOPENO,71717,74.3785526,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6310,"Nutan Maharashtra Vidya Prasarak Mandal, Nutan Maharashtra Institute of Engineering &Technology, Talegaon station, Pune",0631024210,Computer Science and Engineering,DEFSEBCS,72106,74.2767378,State Level
+6267,"Kolhapur Institute of Technology's College of Engineering(Autonomous), Kolhapur",0626726210,Computer Science and Business Systems,DEFSEBCS,72705,73.8893284,State Level
+6319,"Shahajirao Patil Vikas Pratishthan, S.B.Patil College of Engineering, Vangali, Tal. Indapur",0631924510,Computer Engineering,GOPENH,72826,73.8893284,Home University Seats Allotted to Home University Candidates
+6267,"Kolhapur Institute of Technology's College of Engineering(Autonomous), Kolhapur",0626726210,Computer Science and Business Systems,DEFRSEBC,72949,73.8486985,State Level
+6177,"Sinhgad College of Engineering, Vadgaon (BK), Pune",0617737210,Electronics and Telecommunication Engg,DEFSEBCS,73812,73.5848302,State Level
+6284,"Vidya Pratishthan's Kamalnayan Bajaj Institute of Engineering & Technology, Baramati Dist.Pune",0628437210,Electronics and Telecommunication Engg,DEFRSEBC,73834,73.5848302,State Level
+6285,"Bharati Vidyapeeth's College of Engineering for Women, Katraj, Dhankawadi, Pune",0628537250F,Electronics and Telecommunication Engg,DEFSEBCS,77397,72.1239122,State Level
+3187,"N.Y.S.S.'s Datta Meghe College of Engineering, Airoli, Navi Mumbai",0318724510,Computer Engineering,DEFSEBCS,77571,72.1239122,State Level
+6139,"Progressive Education Society's Modern College of Engineering, Pune",0613937210,Electronics and Telecommunication Engg,DEFSEBCS,77625,72.1239122,State Level
+6268,"Tatyasaheb Kore Institute of Engineering and Technology, Warananagar",0626824210,Computer Science and Engineering,DEFRSEBC,79094,71.4038201,State Level
+6179,"Indira College of Engineering & Management, Pune",0617999510,Artificial Intelligence and Data Science,DEFRSEBC,79801,71.1376941,State Level
+6839,"Dr. D Y Patil Pratishthan's College of Engineering, Kolhapur",0683924210,Computer Science and Engineering,DEFRSEBC,81264,70.5008347,State Level
+6207,"Dr. D. Y. Patil Unitech Society's Dr. D. Y. Patil Institute of Technology, Pimpri, Pune",0620761210,Mechanical Engineering,DEFSEBCS,81956,70.2544031,State Level
+6178,"Sinhgad Technical Education Society's Smt. Kashibai Navale College of Engineering,Vadgaon,Pune",0617837210,Electronics and Telecommunication Engg,DEFSEBCS,82102,70.2544031,State Level
+6298,"Zeal Education Society's Zeal College of Engineering & Reserch, Narhe, Pune",0629824610,Information Technology,DEFRSEBC,82221,69.8140377,State Level
+6757,"Yashoda Technical Campus, Wadhe, Satara.",0675724210,Computer Science and Engineering,GOPENH,83559,69.4683908,Home University Seats Allotted to Home University Candidates
+6267,"Kolhapur Institute of Technology's College of Engineering(Autonomous), Kolhapur",0626729310,Electrical Engineering,DEFRSEBC,85875,68.2901694,State Level
+6755,"JSPM Narhe Technical Campus, Pune.",0675537210,Electronics and Telecommunication Engg,DEFRSEBC,86697,68.0717863,State Level
+6991,"Dr. D.Y. Patil Technical Campus, Varale, Talegaon, Pune",0699156610,Computer Science,DEFSEBCS,86717,68.0717863,State Level
+6649,"TSSM's Bhivarabai Sawant College of Engineering and Research, Narhe, Pune",0664924510,Computer Engineering,DEFSEBCS,87891,67.6158803,State Level
+2020,"Shri Guru Gobind Singhji Institute of Engineering and Technology, Nanded",0202037210,Electronics and Telecommunication Engg,DEFSEBCS,88044,67.5881106,State Level
+6206,"Pune District Education Association's College of Engineering, Manjari(Bk), Hadapsar, Pune",0620624510,Computer Engineering,DEFSEBCS,89688,66.8404462,State Level
+6991,"Dr. D.Y. Patil Technical Campus, Varale, Talegaon, Pune",0699184410,Electronics and Computer Engineering,GOPENH,89730,66.4751458,Home University Seats Allotted to Home University Candidates
+6649,"TSSM's Bhivarabai Sawant College of Engineering and Research, Narhe, Pune",0664924510,Computer Engineering,DEFRSEBC,90075,66.4751458,State Level
+3470,YASHWANTRAO BHONSALE INSTITUTE OF TECHNOLOGY,0347024510,Computer Engineering,GOPENH,90261,66.1855163,Home University Seats Allotted to Home University Candidates
+6184,"K. J.'s Educational Institut Trinity College of Engineering and Research, Pisoli, Haveli",0618424510,Computer Engineering,DEFSEBCS,90482,66.0164943,State Level
+6991,"Dr. D.Y. Patil Technical Campus, Varale, Talegaon, Pune",0699199510,Artificial Intelligence and Data Science,DEFSEBCS,90571,66.0164943,State Level
+6288,"Bharati Vidyapeeth's College of Engineering, Kolhapur",0628824210,Computer Science and Engineering,DEFSEBCS,95666,63.5370419,State Level
+3187,"N.Y.S.S.'s Datta Meghe College of Engineering, Airoli, Navi Mumbai",0318799510,Artificial Intelligence and Data Science,DEFSEBCS,99259,62.7216425,State Level
+6311,"Jayawant Shikshan Prasarak Mandal, Bhivarabai Sawant Institute of Technology & Research, Wagholi",0631124510,Computer Engineering,DEFSEBCS,103115,60.2921536,State Level
+6222,"Dattajirao Kadam Technical Education Society's Textile & Engineering Institute, Ichalkaranji.",0622226310,Artificial Intelligence (AI) and Data Science,DEFRSEBC,103616,60.1504384,State Level
+3175,"M.G.M.'s College of Engineering and Technology, Kamothe, Navi Mumbai",0317524510,Computer Engineering,DEFRSEBC,105120,59.8892661,State Level
+3033,"Dr. Babasaheb Ambedkar Technological University, Lonere",0303324610,Information Technology,DEFRSEBC,105501,59.3445914,State Level
+6250,"D.Y. Patil College of Engineering and Technology, Kolhapur",0625024210,Computer Science and Engineering,DEFRSEBC,106959,57.9919409,State Level
+3042,"Loknete Shamrao Peje Government College of Engineering, Ratnagiri",0304299510,Artificial Intelligence and Data Science,DEFRSEBC,108567,57.2163252,State Level
+6214,"K. E. Society's Rajarambapu Institute of Technology, Walwa, Sangli",0621429310,Electrical Engineering,DEFRSEBC,109795,57.0470967,State Level
+6146,"MIT Academy of Engineering,Alandi, Pune",0614619110,Civil Engineering,DEFRSEBC,111303,55.8763225,State Level
+6757,"Yashoda Technical Campus, Wadhe, Satara.",0675724210,Computer Science and Engineering,GOPENO,112485,55.1151268,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6649,"TSSM's Bhivarabai Sawant College of Engineering and Research, Narhe, Pune",0664937210,Electronics and Telecommunication Engg,DEFRSEBC,113773,54.3568289,State Level
+6187,"Sinhgad Academy of Engineering, Kondhwa (BK) Kondhwa-Saswad Road, Pune",0618737210,Electronics and Telecommunication Engg,DEFSEBCS,114055,54.1800379,State Level
+6808,"Keystone School of Engineering, Pune",0680824510,Computer Engineering,DEFSEBCS,114705,54.0550229,State Level
+1002,"Government College of Engineering, Amravati",0100219110,Civil Engineering,DEFRSEBC,120638,50.6340761,State Level
+6270,"Rayat Shikshan Sanstha's Karmaveer Bhaurao Patil College of Engineering, Satara",0627024210,Computer Science and Engineering,DEFRSEBC,123257,48.8696809,State Level
+6268,"Tatyasaheb Kore Institute of Engineering and Technology, Warananagar",0626824210,Computer Science and Engineering,DEFSEBCS,128753,45.5784574,State Level
+6007,"Walchand College of Engineering, Sangli",0600792170U,Artificial Intelligence and Machine Learning,DEFRSEBC,133080,42.8773305,State Level
+6298,"Zeal Education Society's Zeal College of Engineering & Reserch, Narhe, Pune",0629824610,Information Technology,DEFSEBCS,133726,42.2216419,State Level
+2113,"G. S. Mandal's Maharashtra Institute of Technology, Aurangabad",0211324210,Computer Science and Engineering,DEFSEBCS,134491,42.2200941,State Level
+6270,"Rayat Shikshan Sanstha's Karmaveer Bhaurao Patil College of Engineering, Satara",0627024210,Computer Science and Engineering,DEFSEBCS,135395,41.3261276,State Level
+6141,"Jaywant Shikshan Prasarak Mandal's,Rajarshi Shahu College of Engineering, Tathawade, Pune",0614119110,Civil Engineering,DEFRSEBC,135737,41.0394031,State Level
+6250,"D.Y. Patil College of Engineering and Technology, Kolhapur",0625091110,Computer Science and Engineering(Artificial Intelligence and Machine Learning),DEFSEBCS,138282,39.2350823,State Level
+6732,"Ajeenkya DY Patil School of Engineering, Lohegaon, Pune",0673237210,Electronics and Telecommunication Engg,DEFSEBCS,143344,35.5925864,State Level
+6757,"Yashoda Technical Campus, Wadhe, Satara.",0675724210,Computer Science and Engineering,DEFSEBCS,149492,30.9687071,State Level
+6214,"K. E. Society's Rajarambapu Institute of Technology, Walwa, Sangli",0621421910,Robotics and Automation,DEFRSEBC,150345,30.8111882,State Level
+6319,"Shahajirao Patil Vikas Pratishthan, S.B.Patil College of Engineering, Vangali, Tal. Indapur",0631924510,Computer Engineering,DEFSEBCS,150976,29.6395567,State Level
+5108,"Maratha Vidya Prasarak Samaj's Karmaveer Adv. Baburao Ganpatrao Thakare College Of Engineering, Nashik",0510824510,Computer Engineering,DEFSEBCS,151404,29.3071786,State Level
+6283,"Annasaheb Dange College of Engineering and Technology, Ashta, Sangli",0628324210,Computer Science and Engineering,DEFSEBCS,154275,27.4048925,State Level
+3470,YASHWANTRAO BHONSALE INSTITUTE OF TECHNOLOGY,0347024510,Computer Engineering,GOPENO,158822,22.974757,Other Than Home University Seats Allotted to Other Than Home University Candidates
+6220,"Shri Vithal Education and Research Institute's College of Engineering, Pandharpur",0622029310,Electrical Engineering,DEFRSEBC,158849,22.974757,State Level
+6991,"Dr. D.Y. Patil Technical Campus, Varale, Talegaon, Pune",0699184410,Electronics and Computer Engineering,DEFSEBCS,158934,22.5662265,State Level
+6223,"Pradnya Niketan Education Society's Nagesh Karajagi Orchid College of Engineering & Technology, Solapur",0622324210,Computer Science and Engineering,DEFSEBCS,162569,19.4065824,State Level
+6298,"Zeal Education Society's Zeal College of Engineering & Reserch, Narhe, Pune",0629899510,Artificial Intelligence and Data Science,DEFSEBCS,164960,17.7533973,State Level
+6634,"KJEI's Trinity Academy of Engineering, Yewalewadi, Pune",0663437210,Electronics and Telecommunication Engg,DEFSEBCS,168103,14.0490445,State Level
+3470,YASHWANTRAO BHONSALE INSTITUTE OF TECHNOLOGY,0347024510,Computer Engineering,DEFSEBCS,172190,9.6685964,State Level
+3194,"Vidyavardhini's College of Engineering and Technology, Vasai",0319491210,Computer Science and Engineering(Data Science),DEFSEBCS,173427,8.4112538,State Level

@@ -21,13 +21,13 @@ const FADE_UP = {
 const STATS = [
   { icon: Building2, value: "349+",   label: "Colleges" },
   { icon: TrendingUp, value: "30,832", label: "Cutoff records" },
-  { icon: BookOpen,   value: "98",     label: "Branches" },
+  { icon: BookOpen,   value: "22+",    label: "Branch Groups" },
 ];
 
 // ── How it works steps ─────────────────────────────────────────────────────────
 const STEPS = [
   { label: "Enter your percentile or rank" },
-  { label: "Select your category and seat type" },
+  { label: "Select your category, gender and preferred branches" },
   { label: "See Safe, Moderate and Reach colleges instantly" },
 ];
 

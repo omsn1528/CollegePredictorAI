@@ -47,10 +47,15 @@ export default {
           "0%,100%": { transform: "translateY(0px)"  },
           "50%":     { transform: "translateY(12px)"  },
         },
+        "slide-up": {
+          "0%":   { transform: "translateY(100%)", opacity: "0" },
+          "100%": { transform: "translateY(0)",    opacity: "1" },
+        },
       },
       animation: {
         "float-up":   "float-up   7s ease-in-out infinite",
         "float-down": "float-down 9s ease-in-out infinite",
+        "slide-up":   "slide-up 0.25s cubic-bezier(0.22,1,0.36,1)",
       },
     },
   },

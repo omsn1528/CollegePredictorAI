@@ -1,27 +1,35 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef, useCallback } from "react";
 import {
   Percent,
   Hash,
   GraduationCap,
-  Building2,
   CalendarClock,
   Search,
   AlertCircle,
-  BookOpen,
   Loader2,
   RefreshCw,
   MapPin,
   Building,
+  Users,
+  ServerCrash,
 } from "lucide-react";
 import Dropdown from "../common/Dropdown.jsx";
 import Button from "../common/Button.jsx";
-import { getFilters } from "../../services/api.js";
+import BranchMultiSelect from "../common/BranchMultiSelect.jsx";
+import { initializeApp } from "../../services/init.js";
+import { predict } from "../../services/api.js";
 
 // ── Static options ─────────────────────────────────────────────────────────────
 
 const INPUT_METHODS = [
   { value: "percentile", label: "Percentile", icon: Percent },
   { value: "rank",       label: "Rank",       icon: Hash },
+];
+
+const GENDER_OPTIONS = [
+  { value: "Any",    label: "Any Gender" },
+  { value: "Male",   label: "Male" },
+  { value: "Female", label: "Female" },
 ];
 
 function validateValue(method, raw) {
@@ -39,170 +47,178 @@ function validateValue(method, raw) {
   return null;
 }
 
+// ── Status messages shown during initialization ──────────────────────────────
+
+const STATUS_ICONS = {
+  "Connecting to server…":       { icon: Loader2, spin: true,  text: "Connecting…" },
+  "Server ready.":               { icon: Loader2, spin: true,  text: "Server ready." },
+  "Loading filter options…":     { icon: Loader2, spin: true,  text: "Loading filter options…" },
+  "Initialization complete.":    { icon: Loader2, spin: true,  text: "Almost ready…" },
+};
+
+function getStatusDisplay(msg) {
+  for (const [key, val] of Object.entries(STATUS_ICONS)) {
+    if (msg?.startsWith(key.replace("…", ""))) return val;
+  }
+  // Retry messages
+  if (msg?.startsWith("Checking server…")) {
+    return { icon: Loader2, spin: true, text: msg };
+  }
+  return { icon: Loader2, spin: true, text: msg };
+}
+
 // ── Component ──────────────────────────────────────────────────────────────────
 
 /**
  * SearchForm
  *
- * Fetches filter options from GET /filters (single round-trip).
- * Supports: percentile/rank, category, seat_type, stage, branch,
- *           district, autonomous.
- *
- * Calls onSubmit({ method, value, category, seat_type, stage,
- *                  branch, district, autonomous })
+ * Uses initializeApp() for robust startup with exponential-backoff retries.
+ * Supports: percentile/rank, category, gender, stage, branches (multi),
+ *           region, college_type.
  */
 export default function SearchForm({ onSubmit }) {
   // Input state
   const [inputMethod, setInputMethod] = useState("percentile");
   const [value,       setValue]       = useState("");
   const [touched,     setTouched]     = useState(false);
-  const [error,       setError]       = useState(null);
+  const [inputError,  setInputError]  = useState(null);
 
   // Filter data from API
   const [categories,    setCategories]    = useState([]);
-  const [seatTypes,     setSeatTypes]     = useState([]);
   const [stages,        setStages]        = useState([]);
-  const [branches,      setBranches]      = useState([]);
+  const [branchGroups,  setBranchGroups]  = useState([]);
   const [regions,       setRegions]       = useState([]);
   const [collegeTypes,  setCollegeTypes]  = useState([]);
-  const [filtersLoading, setFiltersLoading] = useState(true);
-  const [filtersError,   setFiltersError]   = useState(null);
 
-  // Selected values
-  const [category,    setCategory]    = useState("OPEN");
-  const [seatType,    setSeatType]    = useState("Any");
-  const [stage,       setStage]       = useState("I");
-  const [branch,      setBranch]      = useState("");
-  const [region,      setRegion]      = useState("Any");
-  const [collegeType, setCollegeType] = useState("Any");
+  // Init state machine
+  const [initStatus,  setInitStatus]  = useState("idle"); // idle | loading | ready | error
+  const [statusMsg,   setStatusMsg]   = useState("");
+  const [initError,   setInitError]   = useState(null);
 
-  // Fetch all filters on mount
-  function loadFilters() {
-    setFiltersLoading(true);
-    setFiltersError(null);
-    getFilters()
+  // Selected filter values
+  const [category,       setCategory]       = useState("OPEN");
+  const [gender,         setGender]         = useState("Any");
+  const [stage,          setStage]          = useState("I");
+  const [selectedBranches, setSelectedBranches] = useState([]);
+  const [region,         setRegion]         = useState("Any");
+  const [collegeType,    setCollegeType]    = useState("Any");
+
+  // Prevent double-init in React StrictMode
+  const initStarted = useRef(false);
+
+  // ── Initialization ──────────────────────────────────────────────────────────
+  const runInit = useCallback(() => {
+    setInitStatus("loading");
+    setInitError(null);
+    setStatusMsg("Connecting to server…");
+
+    initializeApp((msg) => setStatusMsg(msg))
       .then((data) => {
+        // Categories
         setCategories(data.categories || []);
-
-        const rawSt = data.seat_types || [];
-        const hasAny = rawSt.some((s) => s.value === "Any");
-        setSeatTypes(
-          hasAny
-            ? rawSt
-            : [{ value: "Any", label: "Any (all seat types)" }, ...rawSt]
-        );
-
-        setBranches(data.branches || []);
-
-        const stgs = data.stages || [];
-        // No "Any" option — mixing rounds produces confusing duplicate results.
-        // Students should always pick a specific CAP round.
-        setStages(
-          stgs.map((s) => ({ value: s, label: `CAP Round ${s}` }))
-        );
-        // Default to Round I
-        if (stgs.length > 0) setStage(stgs[0]);
-
-        // Regions from API
-        const regionList = data.regions || [];
-        setRegions(regionList.map((r) => ({ value: r.value, label: r.label })));
-
-        // College types from API
-        const ctList = data.college_types || [];
-        setCollegeTypes(ctList.map((ct) => ({ value: ct.value, label: ct.label })));
-
         if ((data.categories || []).length > 0) {
           setCategory(data.categories[0].value);
         }
-      })
-      .catch(() =>
-        setFiltersError(
-          "Could not connect to backend. Make sure the API server is running."
-        )
-      )
-      .finally(() => setFiltersLoading(false));
-  }
 
-  useEffect(() => {
-    loadFilters();
+        // Stages — default Round I
+        const stgs = data.stages || [];
+        setStages(stgs.map((s) => ({ value: s, label: `CAP Round ${s}` })));
+        if (stgs.length > 0) setStage(stgs[0]);
+
+        // Branch groups (22 groups)
+        setBranchGroups(data.branch_groups || []);
+
+        // Regions
+        setRegions(data.regions || []);
+
+        // College types
+        setCollegeTypes(data.college_types || []);
+
+        setInitStatus("ready");
+      })
+      .catch((err) => {
+        setInitError(err.message || "Could not connect to backend.");
+        setInitStatus("error");
+      });
   }, []);
 
-  // Handlers
+  useEffect(() => {
+    if (initStarted.current) return;
+    initStarted.current = true;
+    runInit();
+  }, [runInit]);
+
+  // ── Input handlers ──────────────────────────────────────────────────────────
   function handleMethodChange(method) {
     setInputMethod(method);
     setValue("");
-    setError(null);
+    setInputError(null);
     setTouched(false);
   }
 
   function handleValueChange(e) {
     const next = e.target.value;
     setValue(next);
-    if (touched) setError(validateValue(inputMethod, next));
+    if (touched) setInputError(validateValue(inputMethod, next));
   }
 
   function handleSubmit(e) {
     e.preventDefault();
     setTouched(true);
     const ve = validateValue(inputMethod, value);
-    setError(ve);
+    setInputError(ve);
     if (ve) return;
 
     onSubmit?.({
-      method:       inputMethod,
-      value:        Number(value),
+      method:        inputMethod,
+      value:         Number(value),
       category,
-      seat_type:    seatType,
+      gender,
       stage,
-      branch:       branch     || undefined,
-      region:       region     !== "Any" ? region     : undefined,
-      college_type: collegeType !== "Any" ? collegeType : undefined,
+      branches:      selectedBranches.length > 0 ? selectedBranches : undefined,
+      region:        region      !== "Any" ? region      : undefined,
+      college_type:  collegeType !== "Any" ? collegeType : undefined,
     });
   }
 
-  const hasError = touched && Boolean(error);
+  const hasError = touched && Boolean(inputError);
 
-  // ── Loading ──
-  if (filtersLoading) {
+  // ── Loading state ───────────────────────────────────────────────────────────
+  if (initStatus === "idle" || initStatus === "loading") {
+    const { text } = getStatusDisplay(statusMsg);
     return (
       <div className="flex flex-col items-center gap-4 py-12 text-slate-500 dark:text-slate-400">
         <Loader2 size={32} className="animate-spin text-brand-500" />
-        <p className="font-medium text-[14px]">Loading filter options…</p>
+        <p className="font-medium text-[14px] text-slate-700 dark:text-slate-200">
+          {text || "Connecting…"}
+        </p>
         <p className="text-[12px] text-slate-400 dark:text-slate-500">
-          Connecting to the backend API
+          {statusMsg !== text ? statusMsg : "Please wait…"}
         </p>
       </div>
     );
   }
 
-  // ── Error ──
-  if (filtersError) {
+  // ── Error state ─────────────────────────────────────────────────────────────
+  if (initStatus === "error") {
     return (
       <div className="flex flex-col items-center gap-4 py-10">
-        <AlertCircle size={28} className="text-rose-500" />
-        <div className="text-center">
-          <p className="font-semibold text-rose-500 text-[14px] mb-1">
-            {filtersError}
+        <ServerCrash size={32} className="text-rose-500" />
+        <div className="text-center max-w-sm">
+          <p className="font-semibold text-rose-500 text-[14px] mb-2">
+            Could not connect to backend
           </p>
-          <div className="rounded-xl bg-slate-100 dark:bg-white/5 px-4 py-3 text-left mt-3 max-w-sm mx-auto">
-            <p className="text-[12px] font-semibold text-slate-600 dark:text-slate-300 mb-1">
-              Start the backend:
-            </p>
-            <code className="text-[12px] font-mono text-brand-600 dark:text-brand-300 block">
-              cd "C:\New folder\CollegePredictorAI"
-            </code>
-            <code className="text-[12px] font-mono text-brand-600 dark:text-brand-300 block">
-              .venv\Scripts\Activate.ps1
-            </code>
-            <code className="text-[12px] font-mono text-brand-600 dark:text-brand-300 block">
-              uvicorn api.main:app --reload
-            </code>
-          </div>
+          <p className="text-[12px] text-slate-500 dark:text-slate-400 mb-4">
+            The server may be starting up (cold start can take ~30s on free tier).
+          </p>
         </div>
         <button
-          onClick={loadFilters}
-          className="mt-2 flex items-center gap-2 rounded-xl border border-brand-200
-                     bg-brand-50 px-4 py-2 text-[13px] font-semibold text-brand-600
+          onClick={() => {
+            initStarted.current = false;
+            runInit();
+          }}
+          className="flex items-center gap-2 rounded-xl border border-brand-200
+                     bg-brand-50 px-5 py-2.5 text-[13px] font-semibold text-brand-600
                      hover:-translate-y-0.5 transition-transform duration-150
                      dark:border-white/10 dark:bg-white/5 dark:text-brand-300
                      motion-reduce:transition-none"
@@ -214,7 +230,7 @@ export default function SearchForm({ onSubmit }) {
     );
   }
 
-  // ── Form ──
+  // ── Form (ready) ────────────────────────────────────────────────────────────
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
 
@@ -282,7 +298,7 @@ export default function SearchForm({ onSubmit }) {
             onChange={handleValueChange}
             onBlur={() => {
               setTouched(true);
-              setError(validateValue(inputMethod, value));
+              setInputError(validateValue(inputMethod, value));
             }}
             aria-invalid={hasError}
             aria-describedby={hasError ? "cet-value-error" : undefined}
@@ -309,7 +325,7 @@ export default function SearchForm({ onSubmit }) {
                        text-rose-500 dark:text-rose-400"
           >
             <AlertCircle size={14} />
-            {error}
+            {inputError}
           </p>
         )}
       </div>
@@ -327,14 +343,14 @@ export default function SearchForm({ onSubmit }) {
           options={categories.map((c) => ({ value: c.value, label: c.label }))}
         />
 
-        {/* Seat Type */}
+        {/* Gender (replaces Seat Type) */}
         <Dropdown
-          label="Seat Type"
-          id="seatType"
-          icon={Building2}
-          value={seatType}
-          onChange={(e) => setSeatType(e.target.value)}
-          options={seatTypes.map((s) => ({ value: s.value, label: s.label }))}
+          label="Gender"
+          id="gender"
+          icon={Users}
+          value={gender}
+          onChange={(e) => setGender(e.target.value)}
+          options={GENDER_OPTIONS}
         />
 
         {/* CAP Round */}
@@ -345,19 +361,6 @@ export default function SearchForm({ onSubmit }) {
           value={stage}
           onChange={(e) => setStage(e.target.value)}
           options={stages.map((s) => ({ value: s.value, label: s.label }))}
-        />
-
-        {/* Branch */}
-        <Dropdown
-          label="Branch (optional)"
-          id="branch"
-          icon={BookOpen}
-          value={branch}
-          onChange={(e) => setBranch(e.target.value)}
-          options={[
-            { value: "", label: "All Branches" },
-            ...branches.map((b) => ({ value: b, label: b })),
-          ]}
         />
 
         {/* Preferred Region */}
@@ -382,10 +385,19 @@ export default function SearchForm({ onSubmit }) {
 
       </div>
 
+      {/* Branch multi-select — full width */}
+      <div className="relative">
+        <BranchMultiSelect
+          groups={branchGroups}
+          selected={selectedBranches}
+          onChange={setSelectedBranches}
+        />
+      </div>
+
       {/* Hint */}
       <p className="text-center text-[12px] text-slate-400 dark:text-slate-500">
-        Leave Branch as &quot;All Branches&quot; to see every matching college.
-        Use Seat Type &quot;Any&quot; for the widest results.
+        Leave Branch empty to see every matching college.
+        Select <strong>Female</strong> to also see Ladies-quota seats.
       </p>
 
       {/* Submit */}
