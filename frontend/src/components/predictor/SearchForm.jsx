@@ -101,7 +101,7 @@ export default function SearchForm({ onSubmit }) {
   const [category,         setCategory]         = useState("OPEN");
   const [specialQuota,     setSpecialQuota]     = useState("None");
   const [gender,           setGender]           = useState("Any");
-  const [stage,            setStage]            = useState("I");
+  const [stage,            setStage]            = useState("2025-I");
   const [selectedBranches, setSelectedBranches] = useState([]);
   const [region,           setRegion]           = useState("Any");
   const [collegeType,      setCollegeType]      = useState("Any");
@@ -132,10 +132,11 @@ export default function SearchForm({ onSubmit }) {
             { value: "ORPHAN", label: "Orphan" },
           ]
         );
-        // Stages — default Round I
+        // Stages — API now returns [{value, label}] with newest first
+        // Default is always the first entry (2025-I = CAP Round I 2025-26)
         const stgs = data.stages || [];
-        setStages(stgs.map((s) => ({ value: s, label: `CAP Round ${s}` })));
-        if (stgs.length > 0) setStage(stgs[0]);
+        setStages(stgs);  // already [{value, label}] from API
+        if (stgs.length > 0) setStage(stgs[0].value);
 
         // Branch groups (22 groups)
         setBranchGroups(data.branch_groups || []);

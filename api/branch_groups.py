@@ -20,6 +20,7 @@ BRANCH_GROUPS: dict[str, list[str]] = {
         "Computer Engineering",
         "Computer Engineering (Software Engineering)",
         "Computer Technology",
+        "Computer Engineering (Regional Language)",  # 2025-26 new
     ],
     "Computer Science": [
         "Computer Science",
@@ -58,6 +59,7 @@ BRANCH_GROUPS: dict[str, list[str]] = {
         "Civil and Environmental Engineering",
         "Civil and infrastructure Engineering",
         "Structural Engineering",
+        "Civil Engineering with Computer Application",  # 2025-26 new
     ],
     "Mechanical Engineering": [
         "Mechanical Engineering",
@@ -67,6 +69,7 @@ BRANCH_GROUPS: dict[str, list[str]] = {
         "Mechanical and Automation Engineering",
         "Mechanical and Mechatronics Engineering (Additive Manufacturing)",
         "Mechatronics Engineering",
+        "MECHANICAL AND RAIL ENGINEERING",  # 2025-26 new
     ],
     "Electronics Engineering": [
         "Electronics Engineering",
@@ -79,6 +82,8 @@ BRANCH_GROUPS: dict[str, list[str]] = {
         "Electronics and Computer Engineering",
         "Electronics and Computer Science",
         "VLSI",
+        "Electronics & Telecommunication Engineering",          # 2025-26 new
+        "ELECTRONICS AND COMMUNICATION ENGINEERING (BIO-MEDICAL ENGINEERING)",  # 2025-26 new
     ],
     "Electrical Engineering": [
         "Electrical Engineering",
@@ -152,12 +157,14 @@ BRANCH_GROUPS: dict[str, list[str]] = {
         "Mechanical and Automation Engineering",
         "Mechanical and Mechatronics Engineering (Additive Manufacturing)",
         "Mechatronics Engineering",
+        "MECHANICAL AND RAIL ENGINEERING",             # 2025-26 new
         "Civil Engineering",
         "Civil Engineering (Structural Engineering)",
         "Civil Engineering and Planning",
         "Civil and Environmental Engineering",
         "Civil and infrastructure Engineering",
         "Structural Engineering",
+        "Civil Engineering with Computer Application", # 2025-26 new
         "Electrical Engineering",
         "Electrical and Electronics Engineering",
         "Electrical and Computer Engineering",

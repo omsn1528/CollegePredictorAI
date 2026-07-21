@@ -180,7 +180,7 @@ def health():
     c.execute("SELECT COUNT(*) FROM cutoffs")
     total = c.fetchone()[0]
     conn.close()
-    return {"status": "running", "records": total, "version": "3.0.0"}
+    return {"status": "running", "records": total, "version": "4.0.0"}
 
 
 @app.get("/filters")
@@ -194,7 +194,25 @@ def get_filters():
         WHERE stage IS NOT NULL AND stage != ''
         ORDER BY stage
     """)
-    stages = [r[0] for r in c.fetchall()]
+    raw_stages = [r[0] for r in c.fetchall()]
+
+    # Human-readable labels, newest first (2025-I is the default)
+    STAGE_LABELS = {
+        "2025-I": "CAP Round I (2025–26)",
+        "I":      "CAP Round I (2024–25)",
+        "II":     "CAP Round II (2024–25)",
+    }
+    # Sort: 2025-I first, then I, then II
+    STAGE_ORDER = ["2025-I", "I", "II"]
+    stages = [
+        {"value": s, "label": STAGE_LABELS.get(s, f"CAP Round {s}")}
+        for s in STAGE_ORDER
+        if s in raw_stages
+    ]
+    # Any unknown stages appended at end
+    for s in raw_stages:
+        if s not in STAGE_ORDER:
+            stages.append({"value": s, "label": f"CAP Round {s}"})
 
     conn.close()
 
