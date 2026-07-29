@@ -1,7 +1,7 @@
 # Cloudflare Workers Static Assets — serves the built React SPA
 # This wrangler.toml lives inside /frontend so Cloudflare CI can find it
 # when root directory is set to /frontend in the dashboard.
-name = "collegepredictor"
+name = "collegepredictorai"
 compatibility_date = "2026-07-12"
 main = "worker.js"
 
