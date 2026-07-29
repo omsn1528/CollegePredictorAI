@@ -1,0 +1,23 @@
+{
+  "name": "CollegePredictorAI",
+  "short_name": "CET Predictor",
+  "description": "Free MHT CET 2026 Engineering College Predictor using official CAP Round cutoff data.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#6366f1",
+  "orientation": "portrait-primary",
+  "lang": "en-IN",
+  "categories": ["education", "utilities"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [],
+  "related_applications": [],
+  "prefer_related_applications": false
+}

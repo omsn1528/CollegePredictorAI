@@ -1,0 +1,8 @@
+# robots.txt — CollegePredictorAI
+# https://collegepredictorai.omnalawade604.workers.dev/
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://collegepredictorai.omnalawade604.workers.dev/sitemap.xml
