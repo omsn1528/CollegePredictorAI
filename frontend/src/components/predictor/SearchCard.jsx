@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { Sparkles, AlertTriangle } from "lucide-react";
 import SearchForm from "./SearchForm.jsx";
 
 const FADE_UP_HEADER = {
@@ -72,6 +72,26 @@ export default function SearchCard({ onSubmit }) {
           className="glass rounded-glass p-6 sm:p-10"
         >
           <SearchForm onSubmit={onSubmit} />
+
+          {/* Inline micro-disclaimer below the predict button */}
+          <div className="mt-5 flex items-start gap-2 rounded-lg px-3 py-2.5
+                          bg-amber-50 dark:bg-amber-950/40
+                          border border-amber-200 dark:border-amber-800/60">
+            <AlertTriangle size={13} className="mt-0.5 shrink-0 text-amber-500" />
+            <p className="text-[11.5px] leading-relaxed text-amber-700 dark:text-amber-400">
+              <strong>Estimated Prediction:</strong> Results are generated from official CAP cutoff
+              data and should be used for guidance only. Final CAP allotment may differ.{" "}
+              <a
+                href="https://cetcell.mahacet.org/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-amber-900 dark:hover:text-amber-200 transition-colors"
+              >
+                Verify on cetcell.mahacet.org
+              </a>
+              .
+            </p>
+          </div>
         </motion.div>
       </div>
     </section>

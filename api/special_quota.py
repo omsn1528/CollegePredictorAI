@@ -46,34 +46,74 @@ DEFENCE_MAP: dict[str, list[str]] = {
 }
 
 # ── PWD mapping ────────────────────────────────────────────────────────────────
-# Notes from DB audit:
-#   - OPEN pwd: PWDOPENH + PWDOPENS
-#   - OBC  pwd: PWDOBCH + PWDOBCS + PWDROBC (district reserved)
-#   - SEBC pwd: PWDSEBCS + PWDRSEBC
-#   - SC   pwd: PWDSCH + PWDSCS + PWDRSCH + PWDRSCS
-#   - ST   pwd: PWDRSTH + PWDRSTS (reserved, very few rows)
-#   - NT1  pwd: PWDRNT1S
-#   - NT2  pwd: PWDRNT2S
-#   - NT3  pwd: PWDRNT3S
-#   - VJ   pwd: PWDRVJS
-#   - EWS  pwd: NOT in DB
+#
+# IMPORTANT: PWD and PWDR are SEPARATE seat pools under Maharashtra CAP rules.
+#
+# PWD  = category-specific PWD seats (e.g. PWDNT2S, PWDSEBCS)
+#        These are allocated FIRST if they exist for the candidate's category.
+#
+# PWDR = PWD Reserved seats (e.g. PWDRNT2S, PWDRSEBC)
+#        These act as a FALLBACK when category-specific PWD seats are absent
+#        at a particular college (e.g. COEP, VJTI, Walchand, PICT typically
+#        only have PWDR codes, not category-specific PWD codes).
+#
+# The backend must search BOTH, in priority order:
+#   1. Primary PWD codes  (category-specific)
+#   2. Fallback PWDR codes (reserved pool)
+#
+# This is done by combining both lists into a single IN (...) clause.
+# The SQL returns rows for whichever codes actually exist in the DB for that
+# college — the candidate is eligible for either pool.
+#
+# DB categories verified present (2025-07 audit):
+#   PWD primary  : PWDOPENH, PWDOPENS, PWDOBCH, PWDOBCS, PWDSEBCS,
+#                  PWDSCH, PWDSCS
+#   PWDR fallback: PWDRNT1S, PWDRNT2S, PWDRNT3S, PWDROBC, PWDRSCH,
+#                  PWDRSCS, PWDRSEBC, PWDRSTH, PWDRSTS, PWDRVJS
 
-PWD_MAP: dict[str, list[str]] = {
-    "OPEN":    ["PWDOPENH",  "PWDOPENS"],
-    "OBC":     ["PWDOBCH",   "PWDOBCS",  "PWDROBC"],
-    "SEBC":    ["PWDSEBCS",  "PWDRSEBC"],
-    "SC":      ["PWDSCH",    "PWDSCS",   "PWDRSCH",  "PWDRSCS"],
-    "ST":      ["PWDRSTH",   "PWDRSTS"],
+# Primary (category-specific) PWD codes
+_PWD_PRIMARY: dict[str, list[str]] = {
+    "OPEN":    ["PWDOPENH", "PWDOPENS"],
+    "OBC":     ["PWDOBCH",  "PWDOBCS"],
+    "SEBC":    ["PWDSEBCS"],
+    "SC":      ["PWDSCH",   "PWDSCS"],
+    "ST":      [],           # No primary PWD-ST in DB — goes straight to PWDR
+    "NT1":     [],           # No primary PWD-NT1 in DB — goes straight to PWDR
+    "NT2":     [],           # No primary PWD-NT2 in DB — goes straight to PWDR
+    "NT3":     [],           # No primary PWD-NT3 in DB — goes straight to PWDR
+    "VJ":      [],           # No primary PWD-VJ  in DB — goes straight to PWDR
+    "EWS":     [],
+    "TFWS":    [],
+    "PWD":     [],
+    "ORPHAN":  [],
+    "MI":      [],
+    "DEFENCE": [],
+}
+
+# Fallback (reserved pool) PWDR codes
+_PWDR_FALLBACK: dict[str, list[str]] = {
+    "OPEN":    ["PWDROPENS"],
+    "OBC":     ["PWDROBC"],
+    "SEBC":    ["PWDRSEBC"],
+    "SC":      ["PWDRSCH", "PWDRSCS"],
+    "ST":      ["PWDRSTH", "PWDRSTS"],
     "NT1":     ["PWDRNT1S"],
     "NT2":     ["PWDRNT2S"],
     "NT3":     ["PWDRNT3S"],
     "VJ":      ["PWDRVJS"],
-    "EWS":     [],    # Not in DB
-    "TFWS":    [],    # Not applicable
-    "PWD":     [],    # Already PWD — don't double-apply
-    "ORPHAN":  [],    # Not applicable
-    "MI":      [],    # Not applicable
-    "DEFENCE": [],    # Not applicable
+    "EWS":     [],
+    "TFWS":    [],
+    "PWD":     [],
+    "ORPHAN":  [],
+    "MI":      [],
+    "DEFENCE": [],
+}
+
+# Combined PWD_MAP: primary codes first, then fallback — SQL uses IN (...) so
+# the DB returns results from whichever codes exist at each college.
+PWD_MAP: dict[str, list[str]] = {
+    cat: _PWD_PRIMARY.get(cat, []) + _PWDR_FALLBACK.get(cat, [])
+    for cat in set(list(_PWD_PRIMARY.keys()) + list(_PWDR_FALLBACK.keys()))
 }
 
 # ── Orphan mapping ─────────────────────────────────────────────────────────────
@@ -104,6 +144,11 @@ def expand_special_quota(
 ) -> Optional[list[str]]:
     """
     Map (special_quota, base_category) → list of official DB category codes.
+
+    For PWD: returns primary PWD codes + PWDR fallback codes combined.
+    The SQL engine returns whichever codes are actually present per college,
+    so a candidate with NT2+PWD will see PWDRNT2S results at colleges like
+    COEP/VJTI that don't have PWDNT2S seats — matching actual CAP rules.
 
     Returns:
         None  → no special quota, use normal category flow
