@@ -203,17 +203,16 @@ def get_filters():
         "I":      "CAP Round I (2024–25)",
         "II":     "CAP Round II (2024–25)",
     }
-    # Sort: newest first; 2026-I is the default
+    # Only expose clean, student-facing stages in the dropdown.
+    # Sub-stages (I-Non Defence, I-Non PWD, VII) stay in DB for queries but are
+    # not shown as selectable options — they are operational, not predictive.
     STAGE_ORDER = ["2026-I", "2025-I", "I", "II"]
     stages = [
         {"value": s, "label": STAGE_LABELS.get(s, f"CAP Round {s}")}
         for s in STAGE_ORDER
         if s in raw_stages
     ]
-    # Any unknown stages appended at end
-    for s in raw_stages:
-        if s not in STAGE_ORDER:
-            stages.append({"value": s, "label": f"CAP Round {s}"})
+    # Do NOT append unknown stages — keeps the dropdown clean
 
     conn.close()
 

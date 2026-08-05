@@ -427,9 +427,9 @@ export default function Footer() {
                                border border-emerald-200 dark:border-emerald-800
                                text-emerald-700 dark:text-emerald-300">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                CAP Round I 2025–26
+                CAP Round I 2026–27
               </span>
-              <span className="text-xs text-slate-400 dark:text-slate-500">· Updated July 2026</span>
+              <span className="text-xs text-slate-400 dark:text-slate-500">· Updated August 2026</span>
             </div>
 
             {/* Copyright */}
