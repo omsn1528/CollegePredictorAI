@@ -109,6 +109,10 @@ export default function SearchForm({ onSubmit }) {
   // Prevent double-init in React StrictMode
   const initStarted = useRef(false);
 
+  // Auto-retry: track retry count so we can auto-retry a few times before showing manual button
+  const autoRetryCount = useRef(0);
+  const autoRetryTimer = useRef(null);
+
   // ── Initialization ──────────────────────────────────────────────────────────
   const runInit = useCallback(() => {
     setInitStatus("loading");
@@ -150,8 +154,21 @@ export default function SearchForm({ onSubmit }) {
         setInitStatus("ready");
       })
       .catch((err) => {
-        setInitError(err.message || "Could not connect to backend.");
-        setInitStatus("error");
+        const msg = err.message || "Could not connect to backend.";
+        setInitError(msg);
+
+        // Auto-retry up to 3 times with a 5-second delay
+        if (autoRetryCount.current < 3) {
+          autoRetryCount.current += 1;
+          setStatusMsg(`Connection failed. Retrying automatically (${autoRetryCount.current}/3)…`);
+          setInitStatus("loading");
+          autoRetryTimer.current = setTimeout(() => {
+            initStarted.current = false;
+            runInit();
+          }, 5000);
+        } else {
+          setInitStatus("error");
+        }
       });
   }, []);
 
@@ -223,11 +240,12 @@ export default function SearchForm({ onSubmit }) {
             Could not connect to backend
           </p>
           <p className="text-[12px] text-slate-500 dark:text-slate-400 mb-4">
-            The server may be starting up (cold start can take ~30s on free tier).
+            The server may still be waking up. Free-tier servers can take up to 90 seconds.
           </p>
         </div>
         <button
           onClick={() => {
+            autoRetryCount.current = 0;
             initStarted.current = false;
             runInit();
           }}

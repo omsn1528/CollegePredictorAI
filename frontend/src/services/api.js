@@ -7,7 +7,7 @@ const baseURL = import.meta.env.VITE_API_BASE_URL || "/api";
 /** Axios instance shared across the app */
 const api = axios.create({
   baseURL,
-  timeout: 10_000, // 10 s per request
+  timeout: 30_000, // 30 s per request — Render cold starts need this
 });
 
 // ── Retry interceptor ────────────────────────────────────────────────────────
