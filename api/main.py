@@ -50,8 +50,8 @@ from api.special_quota import expand_special_quota, SPECIAL_QUOTA_OPTIONS
 
 app = FastAPI(
     title="MHT CET College Predictor API",
-    description="Predicts Safe / Moderate / Reach colleges from 30,832 historical CAP cutoff records.",
-    version="3.0.0",
+    description="Predicts Safe / Moderate / Reach colleges from official CAP cutoff records (2024–25, 2025–26, 2026–27).",
+    version="4.0.0",
 )
 
 CORS_ORIGINS = os.getenv("CORS_ORIGINS", "")
@@ -198,12 +198,13 @@ def get_filters():
 
     # Human-readable labels, newest first (2025-I is the default)
     STAGE_LABELS = {
+        "2026-I": "CAP Round I (2026–27)",   # NEW ← default
         "2025-I": "CAP Round I (2025–26)",
         "I":      "CAP Round I (2024–25)",
         "II":     "CAP Round II (2024–25)",
     }
-    # Sort: 2025-I first, then I, then II
-    STAGE_ORDER = ["2025-I", "I", "II"]
+    # Sort: newest first; 2026-I is the default
+    STAGE_ORDER = ["2026-I", "2025-I", "I", "II"]
     stages = [
         {"value": s, "label": STAGE_LABELS.get(s, f"CAP Round {s}")}
         for s in STAGE_ORDER

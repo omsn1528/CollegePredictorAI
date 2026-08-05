@@ -19,7 +19,7 @@ const FADE_UP = {
 
 // ── Real stats — sourced from the actual DB ────────────────────────────────────
 const STATS = [
-  { icon: Building2, value: "350+",   label: "Colleges" },
+  { icon: Building2, value: "370+",   label: "Colleges" },
   { icon: TrendingUp, value: "3",      label: "CAP Rounds" },
   { icon: BookOpen,   value: "22+",    label: "Branch Groups" },
 ];
@@ -71,7 +71,7 @@ export default function Hero() {
                              text-sm font-medium text-white/80">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full
                                bg-emerald-400 motion-reduce:animate-none" />
-              2025–26 MHT CET CAP Data · Now Default · Free
+              2026–27 MHT CET CAP Data · Now Default · Free
             </span>
           </motion.div>
 
@@ -95,7 +95,7 @@ export default function Hero() {
             className="mt-5 max-w-xl text-lg font-medium leading-relaxed text-white/75"
           >
             Find your Safe, Moderate, and Reach colleges using{" "}
-            <span className="font-semibold text-white">official 2025–26 CAP Round I cutoffs</span>{" "}
+            <span className="font-semibold text-white">official 2026–27 CAP Round I cutoffs</span>{" "}
             — the most accurate and up-to-date data available.
           </motion.p>
 
